@@ -450,7 +450,7 @@ window.Quarto = {
 <p>Consider a random sample of flights out of SF, and I want to know whether one airline (United=UA) has more delays than another airline (American=AA).</p>
 <p>Then our permutation null imagines that the airline assignment was completely random and separate from the flight delays – a bunch of blank airplanes on the runway that we at the last minute assign to an airline, with crew and passengers (not realistic, but a thought experiment!). If our data actually was from such a scenario, we could actually rerun the random assignment process. How? By randomly reassigning the labels. Since (under the null) we assume that the data we measured had nothing to do with those labels, we could have instead observed another assignment of those airline labels and we would have seen the same data with just different <em>permutations</em> of the labels on the planes.</p>
 <p>Below are the results of three different possible permutations, created by assigning planes (rows/observations) to an airline randomly – only the first six observations are shown, but all of the original observations get an assignment. Notice the number of planes assigned to UA vs AA stays the same, just which plane gets assigned to which airline changes. The column <code>Observed</code> shows the assignment we actually saw (as opposed to the assignments I made up by permuting the assignments).</p>
-<p>Here’s the first 6 observations of the data (out of 3,970 observations), and my permuted labels:</p>
+<p>Here are the first 6 observations of the data (out of 3,970 observations), and my permuted labels:</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>  FlightDelay Observed Permutation1 Permutation2 Permutation3
@@ -533,7 +533,7 @@ Note
 0.1554878 0.2046216 </code></pre>
 </div>
 </div>
-<p>I am going to choose as my statistic the <em>absolute</em> difference between the proportion later than 15 minutes. This will mean that large values are always considered extreme for my p-value computations.</p>
+<p>I am going to choose as my statistic the <em>absolute</em> difference between the proportions later than 15 minutes. This will mean that large values are always considered extreme for my p-value computations.</p>
 <div class="cell">
 <div class="cell-output cell-output-stdout">
 <pre><code>Observed difference in proportion of flights greater than 15min delay:</code></pre>
@@ -657,7 +657,7 @@ Note
 <p>Notice how this is the <em>opposite</em> of the logic of the paired data. There I wanted to <em>keep</em> the dependency between pairs, while here I am <em>breaking</em> the dependency between the pairs. This is because I am interested in testing different things. In regression, I am testing whether there is a dependency; by breaking it I can see how strong the dependency in my observed data is compared to data without that dependency. In my paired group comparison, however, I want to test whether the observed values depend on which group (<span class="math inline">\(X\)</span> or <span class="math inline">\(Y\)</span>) they are assigned to. My permutation in paired data <em>is</em> breaking a dependency, but not the dependency between pairs, but rather the dependency on the group assignment. (The use of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> in both problems is a red herring).</p>
 </div>
 </div>
-<p>While there are a few other examples where you can use permutation ideas, it has to be appropriate for the setting, so the situations where we can use permutations tests is more limited. Regardless, it remains a powerful tool for some very common settings. Furthermore, the conceptual framework of the permutation null hypothesis is a fundamental idea for areas like causal inference.</p>
+<p>While there are a few other examples where you can use permutation ideas, it has to be appropriate for the setting, so the situations where we can use permutation tests are more limited. Regardless, it remains a powerful tool for some very common settings. Furthermore, the conceptual framework of the permutation null hypothesis is a fundamental idea for areas like causal inference.</p>
 </section>
 </section>
 <section id="what-is-the-null-hypothesis-for-permutation-tests" class="level2">
@@ -811,7 +811,7 @@ W_C = \text{rank sum of control} = 1 + 2 + 3 + 5 + 7 = 18
 <p><span class="math display">\[
 P(\min(W_C,W_T) \leq 18) = 2\times \frac{7}{252} \approx 0.056
 \]</span></p>
-<p><strong>Conclusion:</strong> Our p-value is <span class="math inline">\(0.056\)</span>. Usual measure of significance are for <span class="math inline">\(\alpha=0.01\)</span> or <span class="math inline">\(\alpha=0.05\)</span>, so while not very likely, it is only a marginal result. There is not strong evidence that the treatment appears to have an effect on survival.</p>
+<p><strong>Conclusion:</strong> Our p-value is <span class="math inline">\(0.056\)</span>. Usual significance levels are <span class="math inline">\(\alpha=0.01\)</span> or <span class="math inline">\(\alpha=0.05\)</span>, so while not very likely, it is only a marginal result. There is not strong evidence that the treatment appears to have an effect on survival.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -848,12 +848,12 @@ P(X &lt; Y) = \frac{1}{2}
 <ul>
 <li>Every assignment of <span class="math inline">\(n_X + n_Y\)</span> ranks is equally likely (there are <span class="math inline">\((n_X+n_Y)!\)</span> assignments).</li>
 <li>There are <span class="math inline">\(\binom{n_X+n_Y}{n_X}\)</span> distinct rank assignments to <span class="math inline">\(X\)</span>.</li>
-<li>Multiple different (equivalent) choices of test statistics can be used (that’s why there are two names for this test.) Generally, for two-sided tests, the easiest is to define the test statistic as the minimum of not the <span class="math inline">\(W_X\)</span> and <span class="math inline">\(W_Y\)</span> but of <span class="math display">\[\begin{gathered}
+<li>Multiple different (equivalent) choices of test statistics can be used (that’s why there are two names for this test). Generally, for two-sided tests, the easiest is to define the test statistic as the minimum of not the <span class="math inline">\(W_X\)</span> and <span class="math inline">\(W_Y\)</span> but of <span class="math display">\[\begin{gathered}
 U_X=W_X-\frac{n_X(n_X+1)}{2}\\
 U_Y=W_Y-\frac{n_Y(n_Y+1)}{2}
 \end{gathered}\]</span> where <span class="math inline">\(n_X(n_X+1)/2\)</span> is the smallest value for <span class="math inline">\(W_X\)</span>, i.e.&nbsp;if all the first <span class="math inline">\(n_X\)</span> ranks were in the <span class="math inline">\(X\)</span> group (and equivalently for <span class="math inline">\(Y\)</span>). This makes the calculations we did before work even when there are different sized groups.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></li>
 </ul>
-<p>The null distribution of the test statistic is (in principle) found by enumerating all <span class="math inline">\(\binom{n_X+n_Y}{n_X}\)</span> permutations. For larger sample sizes, we can get a normal approximation to the distribution of the test statistics. For this reason, rank tests could be used before there were computers to computationally resample from all possible permutations. Now that we have computers, we can determine the distribution using resampling, as we would in any permutation test.</p>
+<p>The null distribution of the test statistic is (in principle) found by enumerating all <span class="math inline">\(\binom{n_X+n_Y}{n_X}\)</span> permutations. For larger sample sizes, we can get a normal approximation to the distribution of the test statistic. For this reason, rank tests could be used before there were computers to computationally resample from all possible permutations. Now that we have computers, we can determine the distribution using resampling, as we would in any permutation test.</p>
 </section>
 </section>
 <section id="paired-groups-wilcoxon-signed-rank-test" class="level3">

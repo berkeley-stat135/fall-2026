@@ -423,14 +423,14 @@ window.Quarto = {
 </div>
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>We turn from parameter estimation and confidence intervals to another cornerstone topic in statistical inference: <strong>hypothesis testing</strong>. This is one of the most commonly used statistical techniques. We first consider a model that we think might have generated the sample data, and then use probability calculations based on this assumption (called the <em>null</em> hypothesis) to see if our observed sample data is <em>consistent</em> with this assumption. We compute how likely it is that any observed difference is due to random variation. If it is too unlikely, we conclude that the data is extreme enough to <em>contradict</em> the null hypothesis, and we reject our assumption, that is we reject our <em>null hypothesis</em>.</p>
+<p>We turn from parameter estimation and confidence intervals to another cornerstone topic in statistical inference: <strong>hypothesis testing</strong>. This is one of the most commonly used statistical techniques. We first consider a model that we think might have generated the sample data, and then use probability calculations based on this assumption (called the <em>null</em> hypothesis) to see if our observed sample data is <em>consistent</em> with this assumption. We compute how likely it is that any observed difference is due to random variation. If it is too unlikely, we conclude that the data is extreme enough to <em>contradict</em> the null hypothesis, and we reject our assumption, that is, we reject our <em>null hypothesis</em>.</p>
 <p>Here are some questions that might be addressed by hypothesis testing:</p>
 <ul>
 <li>Is a coin/die/roulette wheel fair?</li>
 <li>Does the Covid vaccine work?</li>
 <li>Does the police force of a city reflect the ethnic makeup of the city residents?</li>
 <li>Has the proportion of Americans that believe in the theory of evolution declined over the years?</li>
-<li>Has the American’s population support of Planned Parenthood declined?</li>
+<li>Has the American population’s support for Planned Parenthood declined?</li>
 <li>Is the Salk vaccine effective at preventing polio?</li>
 <li>Is this new cancer treatment a significant improvement over an existing one?</li>
 <li>Do voters approve of the US action in the Middle East?</li>
@@ -509,7 +509,7 @@ H_0: \pi = 0.5
 </tbody>
 </table>
 <p>What would you do if <span class="math inline">\(X=3\)</span>? <span class="math inline">\(X=6\)</span>? <span class="math inline">\(X=8\)</span>?</p>
-<p>If you see <span class="math inline">\(X=6\)</span> heads, then if the null hypothesis is true, then that’s a fairly likely outcome. But both <span class="math inline">\(X=3\)</span> and <span class="math inline">\(X=7\)</span> heads are equally likely and neither are very unusual, but less than <span class="math inline">\(X=6\)</span>.</p>
+<p>If you see <span class="math inline">\(X=6\)</span> heads, then if the null hypothesis is true, then that’s a fairly likely outcome. But both <span class="math inline">\(X=3\)</span> and <span class="math inline">\(X=7\)</span> heads are equally likely and neither is very unusual, but less than <span class="math inline">\(X=6\)</span>.</p>
 <p>To make the comparison to the null easier, we might look at the proportion <span class="math inline">\(X/10\)</span> and compare to its expectation under the null, <span class="math inline">\(\pi=0.5\)</span>, <span class="math display">\[T=|\hat\pi - 0.5|.\]</span></p>
 <ul>
 <li>We will use the data to summarize the data in a way that large values will be evidence against quantification how likely it is that the null of a fair coin is. It is random so it will be a <em>statistic</em> so we will call it a <em>test statistic</em>.</li>
@@ -526,7 +526,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Notice that once we’ve defined our null hypothesis, we can use that information in defining our test statistic! It’s different than the true unknown parameter <span class="math inline">\(\pi\)</span>; we are picking a value for <span class="math inline">\(\pi\)</span> to test (it might or might not be the right value, so it might not represent the actual unknown parameter)</p>
+<p>Notice that once we’ve defined our null hypothesis, we can use that information in defining our test statistic! It’s different than the true unknown parameter <span class="math inline">\(\pi\)</span>; we are picking a value for <span class="math inline">\(\pi\)</span> to test (it might or might not be the right value, so it might not represent the actual unknown parameter).</p>
 </div>
 </div>
 </section>
@@ -559,13 +559,13 @@ Note
 </div>
 <section id="how-to-evaluate-t" class="level3">
 <h3 class="anchored" data-anchor-id="how-to-evaluate-t">How to evaluate <span class="math inline">\(T\)</span></h3>
-<p>We saw in thinking about the coin heads example, that even if we have a test statistic, to make an actual decision one way or the other about the null hypothesis, we need to determine <em>at what point</em> is <span class="math inline">\(T\)</span> too extreme to be feasible under the null?</p>
+<p>We saw in thinking about the coin heads example that even if we have a test statistic, to make an actual decision one way or the other about the null hypothesis, we need to determine <em>at what point</em> is <span class="math inline">\(T\)</span> too extreme to be feasible under the null?</p>
 <p>There are two ways of thinking about this:</p>
 <ol type="1">
 <li><p>We can consider that the main problem with our statistic <span class="math inline">\(T\)</span> is we cannot easily look at it and understand if it is more extreme than we would “expect” under the null. So we want to “standardize” the scale of <span class="math inline">\(T\)</span> so that we can report a transformation of <span class="math inline">\(T\)</span> that is quantitative but on a scale we all understand and can compare regardless of the specific test. In this way you report the degree of evidence against the null and let the reader interpret. This leads us to a <strong>p-value</strong> paradigm.</p></li>
 <li><p>We decide we want to make a definite decision one way or the other as to whether it’s a fair coin. So we need a specific cutoff <span class="math inline">\(c\)</span> so that if <span class="math inline">\(T&gt;c\)</span> we will decide it’s not a fair coin. This leads us to a <strong>decision rule</strong> paradigm where we either reject the null or we do not.</p></li>
 </ol>
-<p>In fact these are not two completely different things, as we can see, and we will generally combine these two into the standard hypothesis testing framework. Most statisticians recommend on a practical level reporting p-values – not just “reject” or “not reject” implied by a decision rule – since it gives more information about the degree of evidence you have. But the decision rule paradigm brings in important concepts about how to think about the <em>performance</em> of <span class="math inline">\(T\)</span> and whether it has good behavior.</p>
+<p>In fact, these are not two completely different things, as we can see, and we will generally combine these two into the standard hypothesis testing framework. Most statisticians recommend on a practical level reporting p-values – not just “reject” or “not reject” implied by a decision rule – since it gives more information about the degree of evidence you have. But the decision rule paradigm brings in important concepts about how to think about the <em>performance</em> of <span class="math inline">\(T\)</span> and whether it has good behavior.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -717,7 +717,7 @@ Note
 <p>Relationship to <span class="math inline">\(T\)</span> random variables in CI</p>
 </div>
 <p>There are obvious connections here between the calculations I did for my confidence intervals and the calculations I am doing for the p-value. I am relying on the distribution of what in the CI modules I called the random variable <span class="math inline">\(T\)</span>, <span class="math display">\[T=\frac{(\bar{X}-\bar{Y})-(\mu_X-\mu_Y)}{\hat{SE}(\bar{X}-\bar{Y})}\overset{D}{\rightarrow} N(0,1)\]</span> But now in the hypothesis testing setting, I will insert the value implied by my null hypothesis. If I’m going back and forth between these two, I could call my test statistic <span class="math inline">\(T_0\)</span> to differentiate it, and I have <span class="math display">\[T_0=\frac{(\bar{X}-\bar{Y})-(0)}{\hat{SE}(\bar{X}-\bar{Y})}\overset{D}{\rightarrow} N(0,1) \text{ under }H_0.\]</span> For p-values, I am only concerned about the distribution of <span class="math inline">\(T_0\)</span> when my null hypothesis is true.</p>
-<p>We will return to this relationship with our Wald CI, but we can see from this example, that a lot of our work in creating normal-based CI will carry over to helping us find the null distribution of our test statistic.</p>
+<p>We will return to this relationship with our Wald CI, but we can see from this example that a lot of our work in creating normal-based CI will carry over to helping us find the null distribution of our test statistic.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -737,7 +737,7 @@ Note
 <p>Notice a few things about the p-value</p>
 <ul>
 <li><p>As we noted above, the p-value is not the probability of observing <span class="math inline">\(t_{obs}\)</span>. Instead we are also including the probability of more extreme results (which we did not actually see).</p></li>
-<li><p>A p-value is <em>not</em> the probability that the null hypothesis is true! The unknown parameter (or more generally the unknown data generation <span class="math inline">\(F\)</span>) is a fixed quantity. Thus <span class="math inline">\(H_0\)</span> is either true or not, and there is no randomness about this; we just don’t know whether it’s true or not. This is a common mistaken interpretation of p-values (similar to those we discussed for confidence intervals)</p></li>
+<li><p>A p-value is <em>not</em> the probability that the null hypothesis is true! The unknown parameter (or more generally the unknown data generation <span class="math inline">\(F\)</span>) is a fixed quantity. Thus <span class="math inline">\(H_0\)</span> is either true or not, and there is no randomness about this; we just don’t know whether it’s true or not. This is a common mistaken interpretation of p-values (similar to those we discussed for confidence intervals).</p></li>
 <li><p>If we see a small p-value it tells only that the data we saw is unlikely to have been created under the null distribution. It tells us <em>nothing</em> about if the data is better described by an alternative hypothesis.</p>
 <p>Indeed with our coin flip data, we can see that quite different outcomes (0 heads and 10 heads) have the same p-value but clearly if we don’t believe the coin is fair, then we would have very different likely alternatives for these two different results.</p></li>
 <li><p>Similarly if we see a larger p-value, it doesn’t tell us that the null distribution is actually what created the data. It just says that the data is compatible with having been created under null hypothesis setup. Indeed, if I see <span class="math inline">\(X=3\)</span> heads, we have a p-value of 0.344, which is not evidence that the null is not true because this is not an unlikely event if the true success probability is <span class="math inline">\(\pi=0.5\)</span>. But at the same time, it’s also clearly a likely outcome for <span class="math inline">\(\pi=0.3\)</span>, <span class="math inline">\(\pi=0.4\)</span>, etc.</p></li>
@@ -748,7 +748,7 @@ Note
 <ul>
 <li><p>The p-value is a function of our observed value of <span class="math inline">\(T\)</span>, and thus a function of our data. So it is a <em>random variable</em> and has a distribution. You may get a p-value of 0.04 on one realization of the data, and on another realization of the data get a p-value of 0.15.</p></li>
 <li><p><em>If the null is true</em> then the distribution of the p-value is <span class="math inline">\(U(0,1)\)</span> for a continuous statistic <span class="math inline">\(T\)</span> (assuming you have the correct null distribution of <span class="math inline">\(T\)</span>). So we can see that if the null is true, and you repeatedly draw samples, 0.05 proportion of those samples will get a p-value <span class="math inline">\(\leq 0.05\)</span>. More generally, <span class="math display">\[P_{H_0}(\text{p-value} \leq \alpha)=\alpha\]</span> So we have a clear understanding of how likely it is to get certain p-values.</p>
-<p>Of course, if you have a discrete test statistic, your p-value will also have a discrete distribution and cannot have a <span class="math inline">\(U(0,1)\)</span> distribution. So, we will say that a p-value is <em>valid</em> if <span class="math display">\[P_{H_0}(p-value \leq \alpha) \leq \alpha\]</span> for all <span class="math inline">\(0\leq\alpha\leq 1\)</span>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p></li>
+<p>Of course, if you have a discrete test statistic, your p-value will also have a discrete distribution and cannot have a <span class="math inline">\(U(0,1)\)</span> distribution. So, we will say that a p-value is <em>valid</em> if <span class="math display">\[P_{H_0}(\text{p-value} \leq \alpha) \leq \alpha\]</span> for all <span class="math inline">\(0\leq\alpha\leq 1\)</span>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p></li>
 </ul>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">

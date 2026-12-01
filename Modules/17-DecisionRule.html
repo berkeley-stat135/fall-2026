@@ -380,7 +380,7 @@ window.Quarto = {
   </ul></li>
   <li><a href="#neyman-pearson-paradigm-for-choosing-the-rejection-region" id="toc-neyman-pearson-paradigm-for-choosing-the-rejection-region" class="nav-link" data-scroll-target="#neyman-pearson-paradigm-for-choosing-the-rejection-region">Neyman-Pearson Paradigm for Choosing the Rejection Region</a>
   <ul class="collapse">
-  <li><a href="#examples-of-choosing-c." id="toc-examples-of-choosing-c." class="nav-link" data-scroll-target="#examples-of-choosing-c.">Examples of choosing <span class="math inline">\(c\)</span>.</a></li>
+  <li><a href="#examples-of-choosing-c" id="toc-examples-of-choosing-c" class="nav-link" data-scroll-target="#examples-of-choosing-c">Examples of choosing <span class="math inline">\(c\)</span></a></li>
   </ul></li>
   <li><a href="#relationship-to-p-values" id="toc-relationship-to-p-values" class="nav-link" data-scroll-target="#relationship-to-p-values">Relationship to P-values</a></li>
   <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
@@ -418,7 +418,7 @@ window.Quarto = {
 <li>Chapter 9.2 in <span class="citation" data-cites="rice2006">Rice (<a href="#ref-rice2006" role="doc-biblioref">2006</a>)</span></li>
 </ul>
 </div>
-<p>We now turn to the other strategy for testing a hypothesis, namely assume that we are going to make a decision: reject the null or not. This is the Neyman-Pearson approach (as opposed to Fisher, who focused only on the null hypothesis and developed <span class="math inline">\(p\)</span>-values).</p>
+<p>We now turn to the other strategy for testing a hypothesis, namely, assume that we are going to make a decision: reject the null or not. This is the Neyman-Pearson approach (as opposed to Fisher, who focused only on the null hypothesis and developed <span class="math inline">\(p\)</span>-values).</p>
 <p>All statisticians agree that in practice, reporting a p-value is preferred over just reporting simply “we reject the null”. A p-value gives you a measure of how much evidence there is against the null: your decision “reject the null” might correspond to a p-value of 0.001 or a p-value of 0.05; those have quite different amounts of evidence.</p>
 <p>However, the framework of a decision rule is <em>absolutely fundamental</em> to thinking about the testing problem. Neyman and Pearson defined the notion of an <em>alternative</em> hypothesis, so they said it wasn’t enough to <em>reject</em> the null, but when you did that, you <em>decided</em> on an alternative. This distinction allows us to emphasize the probabilities of the errors that are possible, which are of two types: we might reject a true null (type I error), or we might accept a false null (type II error).</p>
 <p>Further, we will see that there are direct relationships of decision rules based on a test statistic <span class="math inline">\(T\)</span> and p-values based on the same test statistic <span class="math inline">\(T\)</span>. For this reason, the way we think about testing is a hybrid of these two approaches, and you have to understand both to understand hypothesis testing in practice.</p>
@@ -441,11 +441,11 @@ Note
 </div>
 <div class="callout-body-container callout-body">
 <p>We have defined our rule as reject if <span class="math inline">\(T&gt;c\)</span> rather than <span class="math inline">\(T\geq c\)</span>. If <span class="math inline">\(T\)</span> is a continuous random variable, then both are equivalent. If <span class="math inline">\(T\)</span> is discrete, then either would work as long as you are consistent (and careful!) when you calculate what you want your <span class="math inline">\(c\)</span> to be and how you make decisions.</p>
-<p>P-values, on the other hand, are always defined with a <span class="math inline">\(\geq\)</span> <span class="math display">\[p-value= P_{H_0}(T\geq t_{obs}),\]</span> which is important for discrete random variables because it means you include the value you saw in the calculation!</p>
+<p>P-values, on the other hand, are always defined with a <span class="math inline">\(\geq\)</span> <span class="math display">\[\text{p-value}= P_{H_0}(T\geq t_{obs}),\]</span> which is important for discrete random variables because it means you include the value you saw in the calculation!</p>
 </div>
 </div>
 <div id="def-rejectReg" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Rejection Region)</strong></span> The set of values of the data that leads to the <em>rejection</em> of the null hypothesis is called the <em>rejection region</em> of the test. If our data <span class="math inline">\(X\)</span> lies in the rejection region, we will reject our null, otherwise we will not.</p>
+<p><span class="theorem-title"><strong>Definition 1 (Rejection Region)</strong></span> The set of values of the data that leads to the <em>rejection</em> of the null hypothesis is called the <em>rejection region</em> of the test. If our data <span class="math inline">\(X\)</span> lies in the rejection region, we will reject our null; otherwise we will not.</p>
 </div>
 <p>The rejection region is in terms of our actual data, rather than our test statistic, but it will of course depend on our critical value <span class="math inline">\(c\)</span>. Like <span class="math inline">\(c\)</span> it is not random.</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -495,7 +495,7 @@ Note
 </div>
 <div class="callout-body-container callout-body">
 <p>Sometimes Type I errors are called <strong>false positives</strong> and Type II errors are called <strong>false negatives</strong>.</p>
-<p>This language comes from the fact that null is associated with the default; if we feel the null is compatible with having created the data that would be a negative result, i.e.&nbsp;a lack of a result. Thus rejecting the null is associated with a positive result, where positive is in terms of advancing or changing our understanding of an issue. This terminology isn’t a judgment or moral position on the specific conclusions, however. Rejecting the null might mean that a study has revealed a deleterious effect or the existence of a unfortunate societal behavior.</p>
+<p>This language comes from the fact that null is associated with the default; if we feel the null is compatible with having created the data that would be a negative result, i.e.&nbsp;a lack of a result. Thus rejecting the null is associated with a positive result, where positive is in terms of advancing or changing our understanding of an issue. This terminology isn’t a judgment or moral position on the specific conclusions, however. Rejecting the null might mean that a study has revealed a deleterious effect or the existence of an unfortunate societal behavior.</p>
 </div>
 </div>
 <p>Which outcome we get is a random event, so we can calculate the probability of these outcomes.</p>
@@ -514,7 +514,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Notice, that like our p-value calculation, calculating the significance level only requires knowledge of the null distribution of <span class="math inline">\(T\)</span>.</p>
+<p>Notice that, like our p-value calculation, calculating the significance level only requires knowledge of the null distribution of <span class="math inline">\(T\)</span>.</p>
 </div>
 </div>
 <section id="example-of-a-decision-rule" class="level3">
@@ -635,12 +635,12 @@ Note
 <p>Coin Example with Specific alternative</p>
 </div>
 <p>For our example, if we consider the alternative <span class="math inline">\(\pi=0.7\)</span>, we get the probability of a Type II error is: <span class="math display">\[\beta=P_{\pi=0.7}(T \leq 0.35) = 1-P_{\pi=0.7}(X\in\text{Rejection Region})= 0.851,\]</span> or in terms of power, <span class="math display">\[P_{\pi=0.7}(T &gt; 0.35) = P_{\pi=0.7}(X\in\text{Rejection Region})= 0.149,\]</span></p>
-<p>So we see that with this choice of <span class="math inline">\(c=0.35\)</span> we have reasonably low Type I error, but we are not very likely to reject the null if the truth was <span class="math inline">\(\pi=0.7\)</span> (low power) so we are likely to make a Type II error.</p>
+<p>So we see that with this choice of <span class="math inline">\(c=0.35\)</span> we have reasonably low Type I error, but we are not very likely to reject the null if the truth were <span class="math inline">\(\pi=0.7\)</span> (low power) so we are likely to make a Type II error.</p>
 <div class="PARAGRAPH">
 <p>Composite Alternatives and Power Curves</p>
 </div>
 <p>However, many times we will not have a specific alternative. If I don’t know there’s a specific alternative coin, then I just have that <span class="math display">\[H_a: \pi\neq 0.5\]</span> or for our two population comparison, <span class="math display">\[H_a: \mu_X\neq \mu_Y\]</span> We often call these <em>composite alternatives</em>.</p>
-<p>The alternative space is just the space if all possible parameters that are not the null value, and you can’t calculate a probability for the entire alternative space – probabilities depend on the specific value of the parameter.</p>
+<p>The alternative space is just the space of all possible parameters that are not the null value, and you can’t calculate a probability for the entire alternative space – probabilities depend on the specific value of the parameter.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -651,7 +651,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>We can also have composite nulls. This is most common with <em>one-sided</em> tests, e.g.&nbsp;<span class="math inline">\(H_0: \mu\leq 0\)</span>, which I will not spend much time on, but the book discusses. But even consider our null <span class="math display">\[H_0:\mu_x\neq \mu_y\]</span> In terms of our parameters <span class="math inline">\((\mu_x,\mu_y)\)</span>, there are a lot of values that satisfy the null. We have just been able to avoid this issue by picking a test statistic whose distribution only depends <em>only</em> on <span class="math inline">\(\Delta=\mu_x-\mu_y\)</span>. We have basically reparameterized the problem into a simple null hypothesis by making it a problem that about a single parameter <span class="math inline">\(\Delta\)</span>.</p>
+<p>We can also have composite nulls. This is most common with <em>one-sided</em> tests, e.g.&nbsp;<span class="math inline">\(H_0: \mu\leq 0\)</span>, which I will not spend much time on, but the book discusses. But even consider our null <span class="math display">\[H_0:\mu_x= \mu_y\]</span> In terms of our parameters <span class="math inline">\((\mu_x,\mu_y)\)</span>, there are a lot of values that satisfy the null. We have just been able to avoid this issue by picking a test statistic whose distribution only depends <em>only</em> on <span class="math inline">\(\Delta=\mu_x-\mu_y\)</span>. We have basically reparameterized the problem into a simple null hypothesis by making it a problem that about a single parameter <span class="math inline">\(\Delta\)</span>.</p>
 </div>
 </div>
 <p>What we can do is pick a specific choice <span class="math inline">\(\pi\in H_a\)</span> for our alternative, and calculate the probability of that.</p>
@@ -688,8 +688,8 @@ Note
 <p>A quantitative strategy for choosing our critical value <span class="math inline">\(c\)</span> (equivalently our rejection region) is to select it to maximize the probability of being correct and minimize the probability of being wrong. However, we have seen that we can’t uniformly make both types of error small.</p>
 <p>The framework introduced by Neyman and Pearson and adopted by all of statistics, called the Neyman-Pearson paradigm, is to <em>fix</em> a significance level <span class="math inline">\(\alpha\in(0,1)\)</span> that is the maximum level of type I error we are willing to allow (usually 0.05 or 0.01). Then we choose <span class="math inline">\(c\)</span> so that we guarantee that the probability of our type I error is <span class="math inline">\(\leq \alpha\)</span>. We call it an <span class="math inline">\(\alpha\)</span>-level test, and a proposed <span class="math inline">\(\alpha\)</span>-level test is only considered valid if it controls the type I error at the stated level of <span class="math inline">\(\alpha\)</span>.</p>
 <p>Technically, we could satisfy this criterion by many possible <span class="math inline">\(c\)</span> values so long as they have type I error less than <span class="math inline">\(\alpha\)</span>. But since we’ve seen that our power will increase as we increase our significance level, we will pick the <span class="math inline">\(c\)</span> to get the largest possible significance level that still satisfies <span class="math inline">\(\leq \alpha\)</span>.</p>
-<section id="examples-of-choosing-c." class="level3">
-<h3 class="anchored" data-anchor-id="examples-of-choosing-c.">Examples of choosing <span class="math inline">\(c\)</span>.</h3>
+<section id="examples-of-choosing-c" class="level3">
+<h3 class="anchored" data-anchor-id="examples-of-choosing-c">Examples of choosing <span class="math inline">\(c\)</span></h3>
 <div class="PARAGRAPH">
 <p>Coin Toss</p>
 </div>
@@ -789,7 +789,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Note we always have this behavior if we switch between two statistics that have a monotone relationships: if we switch from <span class="math inline">\(T\)</span> to another statistic that is a monotone transformation of <span class="math inline">\(T\)</span>, then we will clearly need a new <span class="math inline">\(c\)</span> cutoff value, but the resulting tests will give exactly equivalent decisions and p-values.</p>
+<p>Note we always have this behavior if we switch between two statistics that have a monotone relationship: if we switch from <span class="math inline">\(T\)</span> to another statistic that is a monotone transformation of <span class="math inline">\(T\)</span>, then we will clearly need a new <span class="math inline">\(c\)</span> cutoff value, but the resulting tests will give exactly equivalent decisions and p-values.</p>
 <p>Furthermore, we said that by convention we define our test statistics so that larger values of <span class="math inline">\(T\)</span> imply evidence against our null. But that is clearly not the case with the p-value! But having larger <span class="math inline">\(T\)</span> be more evidence against the null is just a convention; it is not <em>wrong</em> to have a test statistic go in the opposite direction.</p>
 </div>
 </div>

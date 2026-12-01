@@ -427,7 +427,7 @@ window.Quarto = {
 <p>Chapter 6.1.1-6.1.7, 6.5.1 in <span class="citation" data-cites="agresti2021">Agresti and Kateri (<a href="#ref-agresti2021" role="doc-biblioref">2021</a>)</span></p>
 </div>
 <p>We’ve talked about some simple population parameters like the mean or the variance of the population, and we introduced some standard estimators for those quantities.</p>
-<p>We are going to introduce another common estimation setting, which is the slightly more complicated data analysis setting of <em>regression</em>. As you will see, there are a variety of different levels of abstraction with which we can consider this model, with the most common example, <strong>linear regression</strong> making the most assumptions.</p>
+<p>We are going to introduce another common estimation setting, which is the slightly more complicated data analysis setting of <em>regression</em>. As you will see, there are a variety of different levels of abstraction with which we can consider this model, with the most common example, <strong>linear regression</strong>, making the most assumptions.</p>
 <p>We will get to estimation for this setting in the next module.</p>
 <div class="GOALS">
 <div class="block-title">
@@ -442,7 +442,7 @@ window.Quarto = {
 </div>
 <section id="example" class="level2">
 <h2 class="anchored" data-anchor-id="example">Example</h2>
-<p>Here we take data collected from the federal government for the 2024-25 academic year on universities in the US whose students receive federal grants (so basically all universities) <a href="https://catalog.data.gov/dataset/college-scorecard">available here</a></p>
+<p>Here we take data collected from the federal government for the 2024-25 academic year on universities in the US whose students receive federal grants (so basically all universities) <a href="https://catalog.data.gov/dataset/college-scorecard">available here</a>.</p>
 <p>We show a scatterplot of two of the variables, the average SAT score and the full-time student retention rate:</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -460,7 +460,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="the-basics-of-regression-modeling">The Basics of Regression Modeling</h2>
 <p>Let’s go through the logic of how we might build up a model for this data.</p>
 <p>The data here has a similar structure to the examples we discussed in the first module. Each observed data point <span class="math inline">\(X_i\)</span> is in fact a vector, <span class="math inline">\(X_i=(X_i^1, X_i^2)\in R^2\)</span>.</p>
-<p>Generally one of the components of <span class="math inline">\(X\)</span> is prioritized and given the label <span class="math inline">\(Y\)</span>, so we can write our data vector as <span class="math inline">\((X_i,Y_i)\)</span>. <span class="math inline">\(Y_i\)</span> is “prioritized” in the sense that we want to understand how <span class="math inline">\(Y_i\)</span> changes as a function of <span class="math inline">\(X_i\)</span>. In our data example, we implicitly (by how we plotted the data), set our <span class="math inline">\(Y\)</span> variable to be the retention rate, and the <span class="math inline">\(X\)</span> variable to be the average SAT scores.</p>
+<p>Generally one of the components of <span class="math inline">\(X\)</span> is prioritized and given the label <span class="math inline">\(Y\)</span>, so we can write our data vector as <span class="math inline">\((X_i,Y_i)\)</span>. <span class="math inline">\(Y_i\)</span> is “prioritized” in the sense that we want to understand how <span class="math inline">\(Y_i\)</span> changes as a function of <span class="math inline">\(X_i\)</span>. In our data example, we implicitly (by how we plotted the data) set our <span class="math inline">\(Y\)</span> variable to be the retention rate, and the <span class="math inline">\(X\)</span> variable to be the average SAT scores.</p>
 <div class="QUESTION">
 <div class="block-title">
 <p><strong>Exercise/Question</strong></p>
@@ -520,7 +520,7 @@ window.Quarto = {
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="03-CaseStudyRegression_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="576"></p>
-<figcaption>Scatter plot of scorecard data, with function describing the conditional expection of Y|X plotted</figcaption>
+<figcaption>Scatter plot of scorecard data, with function describing the conditional expectation of Y|X plotted</figcaption>
 </figure>
 </div>
 </div>
@@ -547,7 +547,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="categorical-data">Categorical Data</h2>
 <section id="categorical-x" class="level3">
 <h3 class="anchored" data-anchor-id="categorical-x">Categorical <span class="math inline">\(X\)</span></h3>
-<p>What if, for example, if instead of SAT scores, we used the variable of whether the school is public (<span class="math inline">\(X=0\)</span>) or private (<span class="math inline">\(X=1\)</span>),</p>
+<p>What if, for example, if instead of SAT scores, we used the variable of whether the school is public (<span class="math inline">\(X=0\)</span>) or private (<span class="math inline">\(X=1\)</span>)?</p>
 <p>Then <span class="math inline">\(X\)</span> is a binary variable, <span class="math display">\[X\in \{0,1\}\]</span></p>
 <p>Then our function <span class="math inline">\(f\)</span> takes as input only two possible values and so there are only two different expected values to consider.</p>
 <div class="cell">
@@ -631,7 +631,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>What if I didn’t encode <span class="math inline">\(X\)</span> as <span class="math inline">\(\{0,1\}\)</span> but something else like <span class="math inline">\(\{-1,1\}\)</span>? (This is a common encoding in some settings in machine learning…) It’s still the same idea, we would just write our <span class="math inline">\((\beta_0,\beta_1)\)</span> model with indicator functions, like we did with <span class="math inline">\((\alpha_0,\alpha_1)\)</span>, <span class="math display">\[E(Y|X=x)= \beta_0 + \beta_1 I(x=1)\]</span> Standard computing packages, however, will just re-encode the data to <span class="math inline">\(\{0,1\}\)</span></p>
+<p>What if I didn’t encode <span class="math inline">\(X\)</span> as <span class="math inline">\(\{0,1\}\)</span> but something else like <span class="math inline">\(\{-1,1\}\)</span>? (This is a common encoding in some settings in machine learning…) It’s still the same idea; we would just write our <span class="math inline">\((\beta_0,\beta_1)\)</span> model with indicator functions, like we did with <span class="math inline">\((\alpha_0,\alpha_1)\)</span>, <span class="math display">\[E(Y|X=x)= \beta_0 + \beta_1 I(x=1)\]</span> Standard computing packages, however, will just re-encode the data to <span class="math inline">\(\{0,1\}\)</span>.</p>
 </div>
 </div>
 </section>
@@ -644,7 +644,7 @@ Note
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="03-CaseStudyRegression_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="576"></p>
-<figcaption>Plot of tuition (y-axis) against average SAT score (x-axis)”</figcaption>
+<figcaption>Plot of tuition (y-axis) against average SAT score (x-axis)</figcaption>
 </figure>
 </div>
 </div>
@@ -656,7 +656,7 @@ Note
 <section id="adding-a-parametric-model-assumption" class="level2">
 <h2 class="anchored" data-anchor-id="adding-a-parametric-model-assumption">Adding a parametric model assumption</h2>
 <p>As we said above, we haven’t made any assumptions about the distribution of <span class="math inline">\(Y\)</span> so far. We’ll consider this now. For simplicity, we’ll stick to the linear regression model, but the same idea can be extended to other models.</p>
-<p>Two common additional assumptions are</p>
+<p>Two common additional assumptions are:</p>
 <ol type="1">
 <li><strong>Independence</strong> between the data points.</li>
 <li>Assume <span class="math inline">\(Y|X\)</span> follows a parametric model, usually normal if <span class="math inline">\(Y\)</span> is real-valued.</li>
@@ -678,7 +678,7 @@ Note
 </div>
 <p>Like independence, this is an extremely common assumption that is quickly assumed, but is quite strong and we will see has a very important impact on our later conclusions.</p>
 <ol start="2" type="1">
-<li>We could let the variance vary with <span class="math inline">\(X\)</span>, <span class="math display">\[Y|X=x \sim N(\beta_0+\beta_1 x , \sigma^2(x))\]</span> We can see with our example here, that might make sense – the points look more variable for lower values of <span class="math inline">\(x\)</span> than higher values of <span class="math inline">\(x\)</span>:</li>
+<li>We could let the variance vary with <span class="math inline">\(X\)</span>, <span class="math display">\[Y|X=x \sim N(\beta_0+\beta_1 x , \sigma^2(x))\]</span> We can see with our example here that this might make sense – the points look more variable for lower values of <span class="math inline">\(x\)</span> than higher values of <span class="math inline">\(x\)</span>:</li>
 </ol>
 <div class="cell">
 <div class="cell-output-display">
@@ -704,7 +704,7 @@ N(\alpha_0,\sigma_0^2), &amp; x=0
 <section id="alternative-description-of-normal-model-in-terms-of-error" class="level3">
 <h3 class="anchored" data-anchor-id="alternative-description-of-normal-model-in-terms-of-error">Alternative description of normal model in terms of error</h3>
 <p>Recall that if a random variable <span class="math inline">\(Z \sim N(0,\sigma^2)\)</span> then if we define <span class="math inline">\(Y=Z+\mu\)</span>, then $YN(,^2).</p>
-<p>We can use this in reverse to realize that our model of independent <span class="math inline">\(Y_i\)</span> each distributed as <span class="math display">\[Y_i|X_i=x_i \sim N(\beta_0+\beta_1 x_i , \sigma^2)\]</span> can be equivalently written, conditional on <span class="math inline">\(X_i=x_i\)</span> as <span class="math display">\[Y_i = \beta_0+\beta_1 x_i +\epsilon_i\]</span> where <span class="math display">\[\epsilon_i\stackrel{i.i.d}{\sim}N(0,\sigma^2).\]</span> This means that we can consider <span class="math inline">\(Y_i\)</span> to be a linear function of <span class="math inline">\(x_i\)</span>, plus a random error <span class="math inline">\(\epsilon_i\)</span>. <span class="math inline">\(\epsilon_i\)</span> is often equated to measurement error, particularly in physical experiments like our spring example.</p>
+<p>We can use this in reverse to realize that our model of independent <span class="math inline">\(Y_i\)</span> each distributed as <span class="math display">\[Y_i|X_i=x_i \sim N(\beta_0+\beta_1 x_i , \sigma^2)\]</span> can be equivalently written, conditional on <span class="math inline">\(X_i=x_i\)</span>, as <span class="math display">\[Y_i = \beta_0+\beta_1 x_i +\epsilon_i\]</span> where <span class="math display">\[\epsilon_i\stackrel{i.i.d.}{\sim}N(0,\sigma^2).\]</span> This means that we can consider <span class="math inline">\(Y_i\)</span> to be a linear function of <span class="math inline">\(x_i\)</span>, plus a random error <span class="math inline">\(\epsilon_i\)</span>. <span class="math inline">\(\epsilon_i\)</span> is often equated to measurement error, particularly in physical experiments like our spring example.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

@@ -444,7 +444,7 @@ window.Quarto = {
 <p><span class="theorem-title"><strong>Definition 1 (Unbiased)</strong></span> When an estimator <span class="math inline">\(\hat\theta\)</span> has <span class="math inline">\(E(\hat\theta)=\theta\)</span> we call an estimator <strong>unbiased</strong>. It says that, over repeated realizations of our data, the average value of <span class="math inline">\(\hat\theta\)</span> is <span class="math inline">\(\theta\)</span>.</p>
 </div>
 <ol start="2" type="1">
-<li><strong>Standard deviation of <span class="math inline">\(\hat{\mu}\)</span></strong> We can consider the standard deviation of our estimator, <span class="math display">\[\sqrt{var(\hat{\mu})}=\sqrt{E[\hat{\mu}-E(\hat{\mu})]^2}.\]</span> This allows us to ask, how much does the estimate vary from its mean from sample to sample? If our estimator is equal to the population parameter on average, then our estimator’s sampling distribution spreads about the mean. The smaller the standard deviation, then the tighter the spread of <span class="math inline">\(\hat{\mu}\)</span> over repeated samples, and thus the more accurate the estimator. The below illustration from a text of Lohr, illustrates the different variations of the expectation and variance by analogy to an archer shooting at a target.</li>
+<li><strong>Standard deviation of <span class="math inline">\(\hat{\mu}\)</span></strong> We can consider the standard deviation of our estimator, <span class="math display">\[\sqrt{var(\hat{\mu})}=\sqrt{E[\hat{\mu}-E(\hat{\mu})]^2}.\]</span> This allows us to ask, how much does the estimate vary from its mean from sample to sample? If our estimator is equal to the population parameter on average, then our estimator’s sampling distribution spreads about the mean. The smaller the standard deviation, then the tighter the spread of <span class="math inline">\(\hat{\mu}\)</span> over repeated samples, and thus the more accurate the estimator. The illustration below, from a text by Lohr, illustrates the different variations of the expectation and variance by analogy to an archer shooting at a target.</li>
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -488,7 +488,7 @@ Note
 </div>
 <div class="callout-body-container callout-body">
 <p>The last step used the <em>assumption</em> that all our data shared the same mean, <span class="math inline">\(E(X_i)=\mu\)</span>. Notice we have used that same assumption twice – once to determine that we wanted <span class="math inline">\(\hat{\mu}\)</span> to be our estimator and once to determine the expected value of the sampling distribution of <span class="math inline">\(\hat{\mu}\)</span>. This is an internally consistent choice of assumptions, and that gets us to the above result.</p>
-<p>But it is often useful to keep in mind you don’t have to be internally consistent, i.e.&nbsp;you could use different assumptions for choosing your estimator and for evaluating the behavior of your estimator. In fact it can be useful <em>not</em> to have the same assumptions! It’s a very reasonable question to ask the question: given that I’ve chosen <span class="math inline">\(\hat{\mu}=\frac{1}{n}\sum_i X_i\)</span> to be my estimator, how might it behave if my initial assumptions were wrong? For example, what if 10% of my data were contaminated and had a different mean? Then the <span class="math inline">\(E(\hat\mu)\)</span> might not be the same as what we derived above.</p>
+<p>But it is often useful to keep in mind you don’t have to be internally consistent, i.e.&nbsp;you could use different assumptions for choosing your estimator and for evaluating the behavior of your estimator. In fact, it can be useful <em>not</em> to have the same assumptions! It’s a very reasonable question to ask the question: given that I’ve chosen <span class="math inline">\(\hat{\mu}=\frac{1}{n}\sum_i X_i\)</span> to be my estimator, how might it behave if my initial assumptions were wrong? For example, what if 10% of my data were contaminated and had a different mean? Then the <span class="math inline">\(E(\hat\mu)\)</span> might not be the same as what we derived above.</p>
 <p>Asking these kinds of questions, where you purposefully look at what happens when the assumptions you used for creating your estimator are not true, often falls under the evaluation of the estimator’s <em>robustness</em> to assumptions.</p>
 </div>
 </div>
@@ -510,13 +510,13 @@ Note
 <div class="block-title">
 <p><strong>Exercise/Question</strong></p>
 </div>
-<p>What if our data was <em>not</em> independent, what would be the variance of our estimator <span class="math inline">\(\hat{\mu}\)</span>?</p>
+<p>If our data were <em>not</em> independent, what would be the variance of our estimator <span class="math inline">\(\hat{\mu}\)</span>?</p>
 </div>
 </section>
 <section id="example-proportion" class="level3">
 <h3 class="anchored" data-anchor-id="example-proportion">Example: Proportion</h3>
 <p>Let’s continue our mean example above, but suppose our data <span class="math inline">\(X_1,\ldots,X_n\)</span> are binary, taking on values <span class="math inline">\(0,1\)</span>. Then all of the above calculations still hold true, but there is a lot of important simplification.</p>
-<p>For binary data, we’ve seen that <span class="math display">\[E(X_i)=P(X_i=1).\]</span> If I continue my assumption that <span class="math inline">\(X_1,\ldots,X_n\)</span> all have the same mean, this means we are trying to estimate <span class="math display">\[\pi=P(X_i=1)\]</span> Our estimator remains the same, <span class="math display">\[\hat{\pi}=\frac{1}{n}\sum_{i=1}^n X_i.\]</span> but as we’ve already noted, the average of the <span class="math inline">\(X_i\)</span> will be the <em>proportion</em> of the sample with <span class="math inline">\(X_i=1\)</span>.</p>
+<p>For binary data, we’ve seen that <span class="math display">\[E(X_i)=P(X_i=1).\]</span> If I continue my assumption that <span class="math inline">\(X_1,\ldots,X_n\)</span> all have the same mean, this means we are trying to estimate <span class="math display">\[\pi=P(X_i=1)\]</span> Our estimator remains the same, <span class="math display">\[\hat{\pi}=\frac{1}{n}\sum_{i=1}^n X_i,\]</span> but as we’ve already noted, the average of the <span class="math inline">\(X_i\)</span> will be the <em>proportion</em> of the sample with <span class="math inline">\(X_i=1\)</span>.</p>
 <p>Then our above result holds, <span class="math display">\[E(\hat{\pi})=\pi\]</span></p>
 <p>But when we look at the variance of our estimator, in our previous example, we let <span class="math inline">\(\sigma^2=var(X_i)\)</span>. But in the case of Bernoulli <span class="math inline">\(X_i\)</span>, we know <span class="math display">\[var(X_i)=\pi(1-\pi).\]</span> So I don’t need to define a new parameter for the variance – if I know the mean, I also know the variance.</p>
 <p>Therefore, the above results for the variance of our estimator <span class="math inline">\(\hat{\pi}\)</span> can be simplified, <span class="math display">\[var(\hat{\pi})=\sigma^2_{\hat{\pi}}=\frac{1}{n^2}\sum_i var(X_i)=\frac{\pi(1-\pi)}{n}\]</span></p>
@@ -524,8 +524,8 @@ Note
 <section id="example-simple-regression" class="level3">
 <h3 class="anchored" data-anchor-id="example-simple-regression">Example: Simple Regression</h3>
 <p>Recall we have numerous ways we can express the estimator <span class="math inline">\(\hat{\beta}_1\)</span>, <span class="math display">\[
-\hat\beta_1=\frac{\sum_{i=1}^n Y_iX_i-n\bar{Y}\bar{X}}{\sum_{i=1}^n X_i^2-n\bar{X}^2}=\frac{\sum_{i=1}^n(X_i-\bar{X})(Y_i-\bar{Y})}{\sum_{i=1}^n(X_i-\bar{X})^2}=\frac{\sum_{i=1}^n(X_i-\bar{X})Y_i}{\sum_{i=1}(X_i-\bar{X})^2}
-\]</span> The first equality we showed in the earlier module on the MLE estimate of <span class="math inline">\(\beta_1\)</span> (we use <span class="math inline">\(\sum_{i=1}(X_i-\bar{X})^2=\sum_i X_i^2-n\bar{X}^2\)</span> and similarly for the numerator). The second equality follows because <span class="math inline">\(\sum_{i=1}^n(X_i-\bar{X})=0\)</span>.</p>
+\hat\beta_1=\frac{\sum_{i=1}^n Y_iX_i-n\bar{Y}\bar{X}}{\sum_{i=1}^n X_i^2-n\bar{X}^2}=\frac{\sum_{i=1}^n(X_i-\bar{X})(Y_i-\bar{Y})}{\sum_{i=1}^n(X_i-\bar{X})^2}=\frac{\sum_{i=1}^n(X_i-\bar{X})Y_i}{\sum_{i=1}^n(X_i-\bar{X})^2}
+\]</span> The first equality we showed in the earlier module on the MLE estimate of <span class="math inline">\(\beta_1\)</span> (we use <span class="math inline">\(\sum_{i=1}^n(X_i-\bar{X})^2=\sum_i X_i^2-n\bar{X}^2\)</span> and similarly for the numerator). The second equality follows because <span class="math inline">\(\sum_{i=1}^n(X_i-\bar{X})=0\)</span>.</p>
 <p>Remember in our simple regression model, we are <em>conditioning</em> on <span class="math inline">\(X_i=x_i\)</span>, i.e.&nbsp;treating them as fixed and non-random. So for expectations, they will behave like constants.</p>
 <div class="PARAGRAPH">
 <p>Expectation of <span class="math inline">\(\hat{\beta}_1\)</span></p>
@@ -535,7 +535,7 @@ E(\hat{\beta}_1|X_1=x_1,\ldots,X_n=x_n)=\frac{1}{\sum_{i=1}^n(x_i-\bar{x})^2}\su
 \]</span></p>
 <p>If we use the assumption of our linear model, we have that <span class="math display">\[E(Y_i|X_1=x_1,\ldots,X_n=x_n)=\beta_0+\beta_1 x_i\]</span> which gives us that <span class="math display">\[
 \begin{aligned}
-E(\bar{Y_i}|X_1=x_1,\ldots,X_n=x_n)&amp;=\frac{1}{n}\sum_{i=1}^n E(Y_i|X_1=x_1,\ldots,X_n=x_n)\\
+E(\bar{Y}|X_1=x_1,\ldots,X_n=x_n)&amp;=\frac{1}{n}\sum_{i=1}^n E(Y_i|X_1=x_1,\ldots,X_n=x_n)\\
 &amp;=\frac{1}{n}\sum_{i=1}^n (\beta_0+\beta_1 x_i)\\
 &amp;=\beta_0+\beta_1\bar{x}
 \end{aligned}\]</span> Putting this together we have <span class="math display">\[
@@ -549,7 +549,7 @@ E(\hat{\beta}_1|X_1=x_1,\ldots,X_n=x_n)&amp;=\frac{1}{\sum_{i=1}^n(x_i-\bar{x})^
 <div class="block-title">
 <p><strong>Exercise/Question</strong></p>
 </div>
-<p>Can you show that <span class="math inline">\(E(\beta_1|X)=\beta_1\)</span>, using the other formula for <span class="math inline">\(\hat\beta_1\)</span>? i.e.&nbsp;with <span class="math display">\[\hat\beta_1=\frac{\sum_{i=1}^n(X_i-\bar{X})Y_i}{\sum_{i=1}(X_i-\bar{X})^2}\]</span></p>
+<p>Can you show that <span class="math inline">\(E(\beta_1|X)=\beta_1\)</span>, using the other formula for <span class="math inline">\(\hat\beta_1\)</span>? i.e.&nbsp;with <span class="math display">\[\hat\beta_1=\frac{\sum_{i=1}^n(X_i-\bar{X})Y_i}{\sum_{i=1}^n(X_i-\bar{X})^2}\]</span></p>
 </div>
 <div class="PARAGRAPH">
 <p>Variance of <span class="math inline">\(\hat{\beta}_1\)</span></p>
@@ -563,7 +563,7 @@ E(\hat{\beta}_1|X_1=x_1,\ldots,X_n=x_n)&amp;=\frac{1}{\sum_{i=1}^n(x_i-\bar{x})^
 \]</span> I have reworked this equation to emphasize that we still have the variance of our estimator <span class="math inline">\(\hat{\beta}_1\)</span> is decreasing with more data, and in fact looks similar to the variance of the regular mean, except for the factor <span class="math inline">\(1/\hat{\sigma}_{x}^{2}\)</span>. Again, since we consider the <span class="math inline">\(X\)</span> values fixed, this is a fixed constant.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <div class="proof">
 <p><span class="proof-title"><em>Proof</em>. </span>In what follows I will drop the explicit conditioning on <span class="math inline">\(X_1,\ldots,X_n\)</span>, so if I write <span class="math inline">\(var(Y)\)</span> it means <span class="math inline">\(var(Y|X_1=x_1,\ldots,X_n=x_n)\)</span></p>
-<p>I will also use the last version of <span class="math inline">\(\beta_1\)</span> as it makes the calculations much simpler, <span class="math display">\[\hat\beta_1=\frac{\sum_{i=1}^n(X_i-\bar{X})Y_i}{\sum_{i=1}(X_i-\bar{X})^2}\]</span></p>
+<p>I will also use the last version of <span class="math inline">\(\beta_1\)</span> as it makes the calculations much simpler, <span class="math display">\[\hat\beta_1=\frac{\sum_{i=1}^n(X_i-\bar{X})Y_i}{\sum_{i=1}^n(X_i-\bar{X})^2}\]</span></p>
 <p><span class="math display">\[
 \begin{aligned}
 var(\hat\beta_1)&amp;=var\left(\frac{\sum_{i=1}^n (x_i-\bar{x})Y_i}{\sum_{i=1}^n(x_i-\bar{x})^2}\right)\\
@@ -585,7 +585,7 @@ var(\hat\beta_1)
 <p>We can also calculate the mean and variance of <span class="math inline">\(\hat{\beta}_0\)</span>,</p>
 <p><span class="math display">\[
 \begin{gathered}
-E(\hat{\beta}_0|X_1\ldots,X_n)= \beta_0\\
+E(\hat{\beta}_0|X_1,\ldots,X_n)= \beta_0\\
 \mathrm{Var}(\hat{\beta}_0)
 = \frac{\sigma^2 \displaystyle\sum_{i=1}^{n} x_i^2}{n\displaystyle\sum_{i=1}^{n} x_i^2 - \left(\displaystyle\sum_{i=1}^{n} x_i\right)^2}\\
 \end{gathered}
@@ -606,13 +606,13 @@ E(\hat{\beta}_0|X_1\ldots,X_n)= \beta_0\\
 <p>However, having computed that expression for the variance means we could try to estimate the variance of the estimator. And in fact for all of these examples we can do exactly this by plugging in our estimators of the unknown parameters.</p>
 <section id="s2-is-an-unbiased-estimate-of-individual-variance" class="level3">
 <h3 class="anchored" data-anchor-id="s2-is-an-unbiased-estimate-of-individual-variance"><span class="math inline">\(S^2\)</span> is an unbiased estimate of <em>individual</em> variance</h3>
-<p>Before we look at estimating the variance of our estimators, let’s first remind ourselves of how we estimate the variance of our data <em>when we assume the data all are independent and have the same mean and variance (i.i.d)</em>.</p>
+<p>Before we look at estimating the variance of our estimators, let’s first remind ourselves of how we estimate the variance of our data <em>when we assume the data all are independent and have the same mean and variance (i.i.d.)</em>.</p>
 <p>The first thing to notice is that under this assumption we only see <strong>one</strong> realization of our estimator, but <em>many</em> realizations of the distribution of our individual data. Each <span class="math inline">\(X_i\)</span> is a realization from whatever distribution is creating our data. So we can use the data to estimate the variance of our data distribution.</p>
 <p>We’ve seen that when we assume our data is normal, the MLE estimate of <span class="math inline">\(\sigma^2\)</span> is <span class="math inline">\(\hat{\sigma}^2\)</span>, <span class="math display">\[\begin{align*}
 \hat{\sigma}^2 &amp;= \dfrac{1}{n} \sum_{i=1}^n (X_i -\overline{X})^2 \\
     &amp;= \dfrac{1}{n} \sum_{i=1}^n X_i^2 -\overline{X}^2. \\
 \end{align*}\]</span> But indeed, this is an estimator of variance of data that is natural <em>without assuming normality of the data</em>. If we consider the definition of variance, <span class="math display">\[var(X):= E(X-E(X))^2\]</span> so it is natural to replace the expectations with averages on our sample.</p>
-<p>Is this estimator <strong>unbiased</strong>? Is <span class="math inline">\(E(\hat{\sigma}^2) = \sigma^2\)</span>? The answer is, no. And we can show it by only assuming <span class="math inline">\(E(X_i)=\mu\)</span> and <span class="math inline">\(var(X_i)=\sigma^2\)</span> and the <span class="math inline">\(X_i\)</span> are independent. <span class="math display">\[\begin{align*}
+<p>Is this estimator <strong>unbiased</strong>? Is <span class="math inline">\(E(\hat{\sigma}^2) = \sigma^2\)</span>? The answer is no. And we can show it by only assuming <span class="math inline">\(E(X_i)=\mu\)</span> and <span class="math inline">\(var(X_i)=\sigma^2\)</span> and the <span class="math inline">\(X_i\)</span> are independent. <span class="math display">\[\begin{align*}
 E(\hat{\sigma}^2) &amp;= E\left( \dfrac{1}{n} \sum_{i=1}^n X_i^2 -\overline{X}^2 \right) \\
    &amp;= \dfrac{1}{n} \sum_{i=1}^n E\left(X_i^2\right) - E\big(\overline{X}^2 \big)\\
    &amp;=  (\sigma^2 + \mu^2) - E\big(\overline{X}^2 \big)\\
@@ -643,7 +643,7 @@ Note
 </section>
 <section id="variance-of-our-estimators" class="level3">
 <h3 class="anchored" data-anchor-id="variance-of-our-estimators">Variance of our estimators</h3>
-<p>Now we can return to the variance of the <em>estimators</em>. Notice that unlike i.i.d data we only have one realization of our estimator; our illustration of the estimators we would have gotten if we reran our data is only a thought experiment. To get an estimate of the variance of our estimator, we are going to need to use our theory from above combined with what we can estimate about the data distribution from our i.i.d. data.</p>
+<p>Now we can return to the variance of the <em>estimators</em>. Notice that unlike i.i.d. data we only have one realization of our estimator; our illustration of the estimators we would have gotten if we reran our data is only a thought experiment. To get an estimate of the variance of our estimator, we are going to need to use our theory from above combined with what we can estimate about the data distribution from our i.i.d. data.</p>
 <div class="PARAGRAPH">
 <p>Mean</p>
 </div>
@@ -664,7 +664,7 @@ S^2&amp;=\frac{1}{n-1}\sum_{i=1}^n (X_i-\bar{X})^2\\
 &amp;=\frac{1}{n-1}\left(\sum_{i=1}^n(X_i-2X_i\hat{\pi})+n\hat{\pi}^2\right)\\
 &amp;=\frac{1}{n-1}(n\hat{\pi}-2n\hat{\pi}^2+n\hat{\pi}^2)=\frac{n}{n-1}\hat{\pi}(1-\hat{\pi})
 \end{aligned}
-\]</span> In other words, <span class="math inline">\(\hat\pi(1-\hat\pi)\)</span> is our estimate of variance, only using <span class="math inline">\(1/n\)</span> instead of <span class="math inline">\(1/(n-1),\)</span> <span class="math display">\[\hat{\sigma}^2=\frac{1}{n}\sum(X_i-\bar{X})=\hat\pi(1-\hat\pi).\]</span> So in fact our two choices boil down to our familiar choice of using <span class="math inline">\(1/n\)</span> versus <span class="math inline">\(1/(n-1)\)</span> for estimating the variance. However, when we are estimating proportions, we often do use <span class="math inline">\(\hat{\sigma}^2=\hat\pi(1-\hat\pi),\)</span> rather than dividing by <span class="math inline">\(n-1\)</span>, which gets us <span class="math display">\[\hat\sigma^2_{\hat{\pi}}=\frac{\hat\pi(1-\hat\pi)}{n}.\]</span></p>
+\]</span> In other words, <span class="math inline">\(\hat\pi(1-\hat\pi)\)</span> is our estimate of variance, only using <span class="math inline">\(1/n\)</span> instead of <span class="math inline">\(1/(n-1),\)</span> <span class="math display">\[\hat{\sigma}^2=\frac{1}{n}\sum(X_i-\bar{X})^2=\hat\pi(1-\hat\pi).\]</span> So in fact our two choices boil down to our familiar choice of using <span class="math inline">\(1/n\)</span> versus <span class="math inline">\(1/(n-1)\)</span> for estimating the variance. However, when we are estimating proportions, we often do use <span class="math inline">\(\hat{\sigma}^2=\hat\pi(1-\hat\pi),\)</span> rather than dividing by <span class="math inline">\(n-1\)</span>, which gets us <span class="math display">\[\hat\sigma^2_{\hat{\pi}}=\frac{\hat\pi(1-\hat\pi)}{n}.\]</span></p>
 <div class="PARAGRAPH">
 <p>Simple Regression</p>
 </div>
@@ -724,7 +724,7 @@ Note
 <p>Poisson Assumption</p>
 </div>
 <p>If we instead assume <span class="math inline">\(X_i\)</span> are i.i.d. <span class="math inline">\(Poisson(\lambda)\)</span>, then <span class="math inline">\(\bar{X}\)</span> is again our MLE estimate of <span class="math inline">\(\lambda=E(X_i)\)</span>.</p>
-<p>Now we can use the fact that the sum of independent Poisson random variables <span class="math inline">\(Y\)</span> and <span class="math inline">\(Z\)</span> is Poisson, <span class="math display">\[Y+Z\sim Poisson(\lambda_Y+\lambda_Z).\]</span> This gives us that <span class="math display">\[\sum_{i=1}^n X_i \sim Poisson(n\lambda)\]</span> Therefore, <span class="math display">\[\hat{\lambda}=\bar{X}\sim \frac{1}{n} Poisson(n\lambda),\]</span> i.e.&nbsp;distributed like <span class="math inline">\(1/n\)</span> times a random variable with a <span class="math inline">\(Poisson(n\lambda)\)</span> distribution. More formally <span class="math display">\[P(\bar{X}=x)=P(\sum_{i=1}X_i = nx)=\frac{(n\lambda)^{nx} e^{-n\lambda}}{(nx)!},\]</span> for any <span class="math inline">\(x\)</span> such that <span class="math inline">\(nx\)</span> is an integer.</p>
+<p>Now we can use the fact that the sum of independent Poisson random variables <span class="math inline">\(Y\)</span> and <span class="math inline">\(Z\)</span> is Poisson, <span class="math display">\[Y+Z\sim Poisson(\lambda_Y+\lambda_Z).\]</span> This gives us that <span class="math display">\[\sum_{i=1}^n X_i \sim Poisson(n\lambda)\]</span> Therefore, <span class="math display">\[\hat{\lambda}=\bar{X}\sim \frac{1}{n} Poisson(n\lambda),\]</span> i.e.&nbsp;distributed like <span class="math inline">\(1/n\)</span> times a random variable with a <span class="math inline">\(Poisson(n\lambda)\)</span> distribution. More formally <span class="math display">\[P(\bar{X}=x)=P(\sum_{i=1}^n X_i = nx)=\frac{(n\lambda)^{nx} e^{-n\lambda}}{(nx)!},\]</span> for any <span class="math inline">\(x\)</span> such that <span class="math inline">\(nx\)</span> is an integer.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -741,7 +741,7 @@ Note
 <div class="PARAGRAPH">
 <p>Bernoulli Assumption</p>
 </div>
-<p>Finally, if we assume <span class="math inline">\(X_i\)</span> are i.i.d. <span class="math inline">\(Bernoulli(\pi)\)</span>, then <span class="math inline">\(\bar{X}\)</span> is again our MLE estimate of <span class="math inline">\(\pi=E(X_i)\)</span>. Then we have <span class="math display">\[\sum_{i=1}^n X_i \sim Bin(n,\pi),\]</span> so again, <span class="math display">\[\hat{\pi}=\bar{X}\sim \frac{1}{n}Bin(n,\pi)\]</span> i.e. <span class="math display">\[P(\bar{X}=x)=P(\sum_{i=1}X_i = nx)={n \choose nx}\pi^{nx}(1-\pi)^{n-nx},\]</span> for any <span class="math inline">\(x\)</span> such that <span class="math inline">\(nx\)</span> is an integer between <span class="math inline">\(0\)</span> and <span class="math inline">\(n\)</span>.</p>
+<p>Finally, if we assume <span class="math inline">\(X_i\)</span> are i.i.d. <span class="math inline">\(Bernoulli(\pi)\)</span>, then <span class="math inline">\(\bar{X}\)</span> is again our MLE estimate of <span class="math inline">\(\pi=E(X_i)\)</span>. Then we have <span class="math display">\[\sum_{i=1}^n X_i \sim Bin(n,\pi),\]</span> so again, <span class="math display">\[\hat{\pi}=\bar{X}\sim \frac{1}{n}Bin(n,\pi)\]</span> i.e. <span class="math display">\[P(\bar{X}=x)=P(\sum_{i=1}^n X_i = nx)={n \choose nx}\pi^{nx}(1-\pi)^{n-nx},\]</span> for any <span class="math inline">\(x\)</span> such that <span class="math inline">\(nx\)</span> is an integer between <span class="math inline">\(0\)</span> and <span class="math inline">\(n\)</span>.</p>
 </section>
 <section id="example-simple-regression-1" class="level3">
 <h3 class="anchored" data-anchor-id="example-simple-regression-1">Example: Simple Regression</h3>
@@ -762,7 +762,7 @@ Note
 <div class="block-title">
 <p><strong>Exercise/Question</strong></p>
 </div>
-<p>Give the parameters for the normal distribution of <span class="math inline">\(\hat\beta_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>?</p>
+<p>Give the parameters for the normal distribution of <span class="math inline">\(\hat\beta_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>.</p>
 </div>
 </section>
 </section>
@@ -791,7 +791,7 @@ Note
 </div>
 <p>For some estimators, we will have exact knowledge of the sampling distribution (for a particular set of parametric assumptions), but for many estimators, even with parametric assumptions, we will not be able to analytically express the sampling distribution of the estimator.</p>
 <p>In interpreting the CLT, it is important to keep the distinction between the distribution of <span class="math inline">\(X_i\)</span> versus <span class="math inline">\(\bar{X}\)</span> – this goes back to the difference between the data distribution of individual observations and the sampling distribution of the estimator.</p>
-<p>Here are examples of the histograms of the mean simulated for several distributions for different sample sizes. Notice that even though the distribution of the individual <span class="math inline">\(X_i\)</span> is very non-normal for the Beta and Exponential Distribution, you start to see the central limit theorem kicking in, with a tighter and more normal distribution as <span class="math inline">\(n\)</span> gets larger. The last distribution (Cauchy), does not behave however. This is because the Cauchy distribution doesn’t have a finite variance, which is a requirement of the CLT, so the CLT doesn’t apply. The mean of Cauchy data continues to get very large values of the mean regardless of sample size (and indeed, I had to cut off the bounds of the histograms – otherwise it would go into the hundreds)</p>
+<p>Here are examples of the histograms of the mean simulated for several distributions for different sample sizes. Notice that even though the distribution of the individual <span class="math inline">\(X_i\)</span> is very non-normal for the Beta and Exponential distributions, you start to see the central limit theorem kicking in, with a tighter and more normal distribution as <span class="math inline">\(n\)</span> gets larger. The last distribution (Cauchy) does not behave, however. This is because the Cauchy distribution doesn’t have a finite variance, which is a requirement of the CLT, so the CLT doesn’t apply. The mean of Cauchy data continues to get very large values of the mean regardless of sample size (and indeed, I had to cut off the bounds of the histograms – otherwise it would go into the hundreds).</p>
 <div class="cell">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">

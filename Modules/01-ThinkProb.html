@@ -424,7 +424,7 @@ window.Quarto = {
 <p>Example</p>
 </div>
 <p>Let’s consider a concrete example of the difference here. We consider a simple problem of visitors to a website. We could use probability to model this process.</p>
-<p>For example, we could assume that the number of visitors in an interval of 10min is distributed <span class="math inline">\(Poisson(\lambda)\)</span> and independent of the number in any other such interval. <span class="math inline">\(\lambda\)</span> would give the rate of visitation to the site. We have described a data generating process, also called a <em>probabilistic model</em> and we could ask questions such as</p>
+<p>For example, we could assume that the number of visitors in an interval of 10min is distributed <span class="math inline">\(Poisson(\lambda)\)</span> and independent of the number in any other such interval. <span class="math inline">\(\lambda\)</span> would give the rate of visitation to the site. We have described a data generating process, also called a <em>probabilistic model</em>, and we could ask questions such as</p>
 <ul>
 <li>on average how many visitors to expect in a particular time interval for a particular <span class="math inline">\(\lambda\)</span></li>
 <li>determine the <span class="math inline">\(\lambda\)</span> at which the probability is greater than 0.80 that the demand in a time interval would be above capacity of the host (i.e.&nbsp;crashes the website)</li>
@@ -447,7 +447,7 @@ window.Quarto = {
 </div>
 <p>Consider the following possible descriptions of this data and consider what about this data you might consider random? How is that influenced by how the data was collected? What kind of statement might you want to make about this data, and how does randomness play into this? Scenarios 1-3 go with the left plot and Scenarios 4-5 go with the right plot.</p>
 <ol type="1">
-<li><p>The data comes from a government survey of randomly selected mid-aged people. The survey asks them a bunch of questions about their life, and two variables are shown above. Each point is the response from a single respondent. The y-axis is their measure of how happy they are with their life and their x-axis is their current income</p></li>
+<li><p>The data comes from a government survey of randomly selected mid-aged people. The survey asks them a bunch of questions about their life, and two variables are shown above. Each point is the response from a single respondent. The y-axis is their measure of how happy they are with their life and their x-axis is their current income.</p></li>
 <li><p>I take the list of current phone numbers of my high school class and call them <em>all</em> up (it was a small high school!). Each point is the response from a single respondent. The y-axis is their current income and the x-axis is their GPA in high school.</p></li>
 <li><p>I scrap a website that provides user reviews of a product and use a language processing app to process all of the review to give a numerical score based on the review. Each point is a single review. The y-axis shows the score and the x-axis shows the length of the comment.</p></li>
 <li><p>A physics class puts different masses on a spring and measure the length of the spring. The x-axis shows the mass added to the spring, and the y-axis shows the length of the spring. The same mass was put on the spring and measured multiple times.</p></li>
@@ -465,11 +465,11 @@ window.Quarto = {
 <li>Randomness due to measurement error</li>
 <li>Randomness due to our choice of <em>intervention</em> (meaning we changed something for specific people or units)</li>
 </ol>
-<p>We can also divide randomness in a different way based on what we know about the randomness</p>
+<p>We can also divide randomness in a different way based on what we know about the randomness:</p>
 <ol type="1">
 <li><strong>The investigator <em>creates</em> or <em>controls</em> the randomness.</strong> For example in the government survey, the government uses a random sample, and <em>they setup that selection process.</em> Similarly, in the drug dosage example, the company controls the random assignment to dosages.</li>
-<li><strong>The investigator doesn’t control the randomness, but we have reason to think it follows a random generating process</strong> In the spring example, the randomness (measurement error) comes from life and we don’t know what it is exactly. But we have good reasons to think that the measurement error would behave similarly if we repeated the experiment, i.e.&nbsp;like a random process. Not that we would get the <em>same</em> measurement error, but that it’s reasonable to think of it coming as if it is drawn from the same random process every time.</li>
-<li><strong>Not random, but arbitrary</strong> In the case of the website review, we could think of the selection of people that left reviews as a random process, similar to measurement error. But we don’t know <em>anything</em> about it nor any idea in what sense is it random. In this case the selection of people is often better to be though of as <em>arbitrary</em> rather than <em>random</em>, since in statistics “random” has a specific meaning (unlike the colloquial use of the word).</li>
+<li><strong>The investigator doesn’t control the randomness, but we have reason to think it follows a random generating process.</strong> In the spring example, the randomness (measurement error) comes from life and we don’t know what it is exactly. But we have good reasons to think that the measurement error would behave similarly if we repeated the experiment, i.e.&nbsp;like a random process. Not that we would get the <em>same</em> measurement error, but that it’s reasonable to think of it coming as if it is drawn from the same random process every time.</li>
+<li><strong>Not random, but arbitrary.</strong> In the case of the website review, we could think of the selection of people that left reviews as a random process, similar to measurement error. But we don’t know <em>anything</em> about it nor any idea in what sense is it random. In this case the selection of people is often better to be though of as <em>arbitrary</em> rather than <em>random</em>, since in statistics “random” has a specific meaning (unlike the colloquial use of the word).</li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">

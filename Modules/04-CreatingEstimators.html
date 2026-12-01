@@ -463,7 +463,7 @@ Note
 </div>
 </div>
 </div>
-<p>We have strong reason to believe that the generating probability model is a Normal distribution, but we do not know the parameters. Let’s look at a picture with four possible distributions from a Normal family. When we superimpose the points, we see that the most likely distribution it could have come from is the purple one, so now the points are shaded purple instead of gray.</p>
+<p>We have strong reason to believe that the generating probability model is a Normal distribution, but we do not know the parameters. Let’s look at a picture with four possible distributions from a Normal family. When we superimpose the points, we see that the most likely distribution they could have come from is the purple one, so now the points are shaded purple instead of gray.</p>
 <div class="cell" data-layout-align="center">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -478,7 +478,7 @@ Note
 </section>
 <section id="basic-setup" class="level2">
 <h2 class="anchored" data-anchor-id="basic-setup">Basic Setup</h2>
-<p>Suppose we choose to model our data <span class="math inline">\(X_1, \ldots, X_n\)</span> as coming come from some probability distribution with unknown parameter <span class="math inline">\(\theta\)</span>. Let <span class="math inline">\(f(\cdot \vert \theta)\)</span>, be the PMF (for discrete <span class="math inline">\(X\)</span>) or PDF (for continuous <span class="math inline">\(X\)</span>) of the distribution. We have the <em>observed values</em> of this sample: <span class="math inline">\(X_1 = x_1, \ldots, X_n = x_n\)</span>. The <strong>joint density</strong> (or probability for discrete <span class="math inline">\(X\)</span>) of these specific observed values values is <span class="math display">\[f(x_1, x_2, \ldots, x_n \vert \theta)\]</span> i.e.&nbsp;a function of the <span class="math inline">\(x\)</span>, for any particular <span class="math inline">\(\theta\)</span>. If our <span class="math inline">\(X_i\)</span> are discrete, for example, then <span class="math inline">\(f(x_1, x_2, \ldots, x_n \vert \theta)\)</span> is the probability of observing these values; but it’s still a function that takes in any possible values.</p>
+<p>Suppose we choose to model our data <span class="math inline">\(X_1, \ldots, X_n\)</span> as coming come from some probability distribution with unknown parameter <span class="math inline">\(\theta\)</span>. Let <span class="math inline">\(f(\cdot \vert \theta)\)</span> be the PMF (for discrete <span class="math inline">\(X\)</span>) or PDF (for continuous <span class="math inline">\(X\)</span>) of the distribution. We have the <em>observed values</em> of this sample: <span class="math inline">\(X_1 = x_1, \ldots, X_n = x_n\)</span>. The <strong>joint density</strong> (or probability for discrete <span class="math inline">\(X\)</span>) of these specific observed values values is <span class="math display">\[f(x_1, x_2, \ldots, x_n \vert \theta)\]</span> i.e.&nbsp;a function of the <span class="math inline">\(x\)</span>, for any particular <span class="math inline">\(\theta\)</span>. If our <span class="math inline">\(X_i\)</span> are discrete, for example, then <span class="math inline">\(f(x_1, x_2, \ldots, x_n \vert \theta)\)</span> is the probability of observing these values; but it’s still a function that takes in any possible values.</p>
 <p>Instead, we want to turn this function around, think that for our observed values <span class="math inline">\(x_1, x_2, \ldots, x_n\)</span>, it’s a function of <span class="math inline">\(\theta\)</span>, and we want to figure out what value of <span class="math inline">\(\theta\)</span> makes it large.</p>
 <p>When we consider this as a function of <span class="math inline">\(\theta\)</span>, that we call the <strong>likelihood</strong> of <span class="math inline">\(\theta\)</span>: <span class="math display">\[
 \ell(\theta) = f(x_1, x_2, \ldots, x_n \vert \theta)
@@ -564,8 +564,8 @@ Caution
 <section id="binary-data-the-bernoulli-distribution" class="level3">
 <h3 class="anchored" data-anchor-id="binary-data-the-bernoulli-distribution">Binary Data – the Bernoulli distribution</h3>
 <ol type="1">
-<li><strong>Our Model</strong> Return to our example of binary response data <span class="math inline">\(X_1, \ldots, X_n\)</span>, meaning each <span class="math inline">\(X_i\)</span> takes on two values, either 0 or 1. We decide to model them as independent and we are going to assume they all have same probability <span class="math inline">\(\pi\in(0,1)\)</span> of being <span class="math inline">\(1\)</span>. Putting this together we can write this as a probability model,<br>
-<span class="math display">\[X_1, \ldots, X_n \text{ i.i.d},  X_i \sim Bernoulli(\pi)\]</span>.</li>
+<li><strong>Our Model</strong> Return to our example of binary response data <span class="math inline">\(X_1, \ldots, X_n\)</span>, meaning each <span class="math inline">\(X_i\)</span> takes on two values, either 0 or 1. We decide to model them as independent and we are going to assume they all have same probability <span class="math inline">\(\pi\in(0,1)\)</span> of being <span class="math inline">\(1\)</span>. Putting this together, we can write this as a probability model,<br>
+<span class="math display">\[X_1, \ldots, X_n \text{ i.i.d.},  X_i \sim Bernoulli(\pi).\]</span></li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -577,7 +577,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This is “the” standard starting model for binary data – and binary data are really common, since we are often interested in the chance two possible outcomes. But there are strong assumptions here. First is independence, as we’ve mentioned. The second is that all <span class="math inline">\(X_i\)</span> have the same probability <span class="math inline">\(\pi\)</span> of being <span class="math inline">\(1\)</span>. We frequently find in real data settings that this is a poor assumption – even if the two groups do have a <em>generally</em> shared probability of an outcome, individual people often have variability in their response. Other distributions, like the <em>negative binomial</em> model this (and introduce another parameter to do so!). Importantly, using a negative binomial model instead of a Bernouli model can have a large impact when we get to later sections about how confident we are in our estimate because we’ve introduced more uncertainty in estimating their shared probability by not assuming every individual has exactly the same probability.</p>
+<p>This is “the” standard starting model for binary data – and binary data are really common, since we are often interested in the chance two possible outcomes. But there are strong assumptions here. First is independence, as we’ve mentioned. The second is that all <span class="math inline">\(X_i\)</span> have the same probability <span class="math inline">\(\pi\)</span> of being <span class="math inline">\(1\)</span>. We frequently find in real data settings that this is a poor assumption – even if the two groups do have a <em>generally</em> shared probability of an outcome, individual people often have variability in their response. Other distributions, like the <em>negative binomial</em>, model this (and introduce another parameter to do so!). Importantly, using a negative binomial model instead of a Bernouli model can have a large impact when we get to later sections about how confident we are in our estimate because we’ve introduced more uncertainty in estimating their shared probability by not assuming every individual has exactly the same probability.</p>
 </div>
 </div>
 <ol start="2" type="1">
@@ -591,7 +591,7 @@ f(x)=P(X=x) =
 </ol>
 <p>Note that <span class="math inline">\(x\)</span> just takes two values <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>, and our parameter is <span class="math inline">\(\pi\)</span>, with <span class="math inline">\(0\le\pi\le 1\)</span>. The joint probability that <span class="math inline">\(X_1 = x_1, \ldots, X_n = x_n\)</span> is given by <span class="math inline">\(P(X_1 = x_1, \ldots, X_n = x_n)\)</span>. We use the independence of the <span class="math inline">\(X_i\)</span> to write: <span class="math display">\[\begin{aligned}
 P(X_1 = x_1, \ldots, X_n = x_n) &amp;= P(X_1 = x_1)\times P(X_2 = x_2) \times \ldots\times P(X_n = x_n) \\
-                &amp;=\pi^{x_1}\,(1-\pi)^{1-x_1}\times\pi^{x_2}\,(1-\pi)^{1-x_2}\times \ldots\pi^{x_n}\,(1-\pi)^{1-x_n}.
+                &amp;=\pi^{x_1}\,(1-\pi)^{1-x_1}\times\pi^{x_2}\,(1-\pi)^{1-x_2}\times \ldots\times\pi^{x_n}\,(1-\pi)^{1-x_n}.
 \end{aligned}\]</span> Collecting all the <span class="math inline">\(\pi\)</span> terms and <span class="math inline">\(1-\pi\)</span> terms we get: <span class="math display">\[\begin{aligned}
 \ell(\pi) &amp;= f(x_1, x_2, \ldots, x_n \vert \pi) \\
                &amp;= P(X_1 = x_1, \ldots, X_n = x_n\vert \pi) \\
@@ -605,7 +605,7 @@ P(X_1 = x_1, \ldots, X_n = x_n) &amp;= P(X_1 = x_1)\times P(X_2 = x_2) \times \l
 <p>Define <span class="math inline">\(L(\pi) = \log(\ell(\pi))\)</span>. Now we have: <span class="math display">\[
 L(\pi) = \log(\ell(\pi)) = \left(\sum_{i=1}^n x_i \right) \log(\pi) + (n-\sum_{i=1}^n x_i)\log(1-\pi).
 \]</span></p>
-<p>Since we want to maximize <span class="math inline">\(L(\pi)\)</span> with respect to <span class="math inline">\(\pi\)</span>, we differentiate it w.r.t <span class="math inline">\(\pi\)</span>: <span class="math display">\[
+<p>Since we want to maximize <span class="math inline">\(L(\pi)\)</span> with respect to <span class="math inline">\(\pi\)</span>, we differentiate it w.r.t. <span class="math inline">\(\pi\)</span>: <span class="math display">\[
 \dfrac{dL(\pi)}{d\pi} = \frac{\sum_{i=1}^n x_i}{\pi} - \frac{n-\sum_{i=1}^n x_i}{1- \pi}.
 \]</span> Setting this equal to 0 and solving for <span class="math inline">\(\pi\)</span> gives us that the maximizing <span class="math inline">\(\pi\)</span> is given by <span class="math inline">\(\dfrac{\sum_{i=1}^n x_i}{n} = \bar{x}\)</span> (assuming that <span class="math inline">\(\pi\)</span> is not <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>). You can check that this is indeed a maximum by doing the first or second derivative test.</p>
 <p>The maximum likelihood <em>estimate</em> for <span class="math inline">\(\pi\)</span> is given by <span class="math inline">\(\frac{1}{n}\sum_{i=1}^n x_i\)</span>. The corresponding <em>estimator</em> <span class="math inline">\(\hat{\pi}\)</span> is given by: <span class="math display">\[
@@ -616,20 +616,20 @@ L(\pi) = \log(\ell(\pi)) = \left(\sum_{i=1}^n x_i \right) \log(\pi) + (n-\sum_{i
 <div class="block-title">
 <p><strong>Exercise/Question</strong></p>
 </div>
-<p>Did it matter which category I assign to <span class="math inline">\(1\)</span> versus <span class="math inline">\(0\)</span> when setting up my model? How would it change if I flipped them around?</p>
+<p>Did it matter which category I assigned to <span class="math inline">\(1\)</span> versus <span class="math inline">\(0\)</span> when setting up my model? How would it change if I flipped them around?</p>
 </div>
 <p>Let’s consider some more examples.</p>
 </section>
 <section id="count-data-the-poisson-distribution" class="level3">
 <h3 class="anchored" data-anchor-id="count-data-the-poisson-distribution">Count Data – the Poisson distribution</h3>
 <ol type="1">
-<li><p><strong>Our Model</strong> Suppose we have count response data <span class="math inline">\(X_1, \ldots, X_n\)</span>, like our website traffic example. A common model for count data is the Poisson with. We will also assume our data are independent with the same parameter <span class="math inline">\(\lambda\)</span>, though remember for the website data our concerns about this assumption. (There are models that give flexibility in <span class="math inline">\(\lambda\)</span> being different, and with the same effect on our confidence in our estimator as with the Bernoulli)</p></li>
+<li><p><strong>Our Model</strong> Suppose we have count response data <span class="math inline">\(X_1, \ldots, X_n\)</span>, like our website traffic example. A common model for count data is the Poisson with. We will also assume our data are independent with the same parameter <span class="math inline">\(\lambda\)</span>, though remember for the website data our concerns about this assumption. (There are models that give flexibility in <span class="math inline">\(\lambda\)</span> being different, and with the same effect on our confidence in our estimator as with the Bernoulli.)</p></li>
 <li><p><strong>Writing the (log) likelihood</strong> Recall that the PMF of a <span class="math inline">\(Poisson(\lambda)\)</span> distribution is <span class="math display">\[f(x) = P(X=x) = \dfrac{\lambda^x e^{-\lambda}}{x!},\]</span> where <span class="math inline">\(x = 0, 1, 2, \ldots\)</span>.</p></li>
 </ol>
 <p>If <span class="math inline">\(X_1 = x_1, \ldots, X_n=x_n\)</span> independent, then the joint PMF is the product of the marginals. This gives the likelihood as <span class="math display">\[
 \ell(\lambda) = \dfrac{\lambda^{x_1} e^{-\lambda}}{x_1!}\cdot \dfrac{\lambda^{x_2} e^{-\lambda}}{x_2!}\dots \dfrac{\lambda^{x_n} e^{-\lambda}}{x_n!} = \dfrac{\lambda^{\sum_{i=1}^n x_i} e^{-n\lambda}}{x_1!x_2!\ldots x_n!}
 \]</span> Taking logs, we get that <span class="math display">\[
-L(\lambda) = \left(\sum_{i=1}^n x_i\right)\log(\lambda) -n\lambda -log(x_1!x_2!\ldots x_n!).
+L(\lambda) = \left(\sum_{i=1}^n x_i\right)\log(\lambda) -n\lambda -\log(x_1!x_2!\ldots x_n!).
 \]</span> 3. <strong>Maximizing the likelihood</strong> We can ignore/drop the last term as is since it does not contain <span class="math inline">\(\lambda\)</span> and when we differentiate with respect to <span class="math inline">\(\lambda\)</span>, its derivative will be <span class="math inline">\(0\)</span>. This implies that: <span class="math display">\[
 \dfrac{dL(\lambda)}{d\lambda} = \dfrac{\sum_{i=1}^n}{\lambda} -n \Rightarrow \hat\lambda = \dfrac{\sum_{i=1}^nx_i}{n} = \bar{x}.
 \]</span></p>
@@ -649,7 +649,7 @@ L(\lambda) = \left(\sum_{i=1}^n x_i\right)\log(\lambda) -n\lambda -log(x_1!x_2!\
 <summary>
 Check your work for Exponential
 </summary>
-<p>Assume we choose to model our data <span class="math inline">\(X_1, \dots, X_n\)</span> as coming from independent Exponential distributions, with a shared parameter <span class="math inline">\(\lambda\)</span>, <span class="math display">\[X_i \stackrel{i.i.d.}{\sim} Exponential(\lambda)\]</span>:</p>
+<p>Assume we choose to model our data <span class="math inline">\(X_1, \dots, X_n\)</span> as coming from independent Exponential distributions, with a shared parameter <span class="math inline">\(\lambda\)</span>, <span class="math display">\[X_i \stackrel{i.i.d.}{\sim} Exponential(\lambda).\]</span></p>
 <p><span class="math display">\[\begin{align*}
 L(\lambda) &amp;= \log\ell(\lambda)\\
       &amp;= \log\left(\lambda^n e^{-\lambda n \overline{X}}\right)\\
@@ -676,7 +676,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Notice I am considering my parameter to be the <em>variance</em> (<span class="math inline">\(\sigma^2\)</span>) and not standard deviation <span class="math inline">\(\sigma\)</span>. This distinction becomes pretty important we are taking derivatives – we take the derivative with respect to <span class="math inline">\(\sigma^2\)</span> and not with respect to <span class="math inline">\(\sigma\)</span>. We could call our variance something different, like <span class="math inline">\(\psi=\sigma^2\)</span> – and you can do that if that helps you remember – but it is ubiquitous in statistics that we use <span class="math inline">\(\sigma^2\)</span> and just remember. We will see below when we talk about estimating functions of parameters, that in fact, this is a choice that makes our computations easier, but doesn’t change the end answer!</p>
+<p>Notice I am considering my parameter to be the <em>variance</em> (<span class="math inline">\(\sigma^2\)</span>) and not standard deviation <span class="math inline">\(\sigma\)</span>. This distinction becomes pretty important we are taking derivatives – we take the derivative with respect to <span class="math inline">\(\sigma^2\)</span> and not with respect to <span class="math inline">\(\sigma\)</span>. We could call our variance something different, like <span class="math inline">\(\psi=\sigma^2\)</span> – and you can do that if that helps you remember – but it is ubiquitous in statistics that we use <span class="math inline">\(\sigma^2\)</span> and just remember. We will see below, when we talk about estimating functions of parameters, that in fact, this is a choice that makes our computations easier, but doesn’t change the end answer!</p>
 </div>
 </div>
 <ol type="1">
@@ -765,7 +765,7 @@ Note
 <summary>
 Check your work
 </summary>
-<p>Let’s expand out the LHS of the equations here. Remember that we always have <span class="math inline">\(n\bar{x}= \sum_{i}x_i\)</span>, a common trick in computations</p>
+<p>Let’s expand out the LHS of the equations here. Remember that we always have <span class="math inline">\(n\bar{x}= \sum_{i}x_i\)</span>, a common trick in computations:</p>
 <p><span class="math display">\[\begin{aligned}
 \sum_{i=1}^n(y_i-\beta_0-\beta_1x_i)&amp;=n(\bar{y}-\beta_0-\beta_1\bar{x})=0\\
 \Rightarrow\beta_0&amp;=\bar{y}-\beta_1\bar{x} \\
@@ -814,9 +814,9 @@ N(\alpha_0,\sigma_0^2), &amp; X=0
 <h3 class="anchored" data-anchor-id="logistic-regression">Logistic Regression</h3>
 <p>In the cases above, all of the solutions can be found by hand via calculus. But consider our example of regression when we instead had <span class="math inline">\(Y_i\)</span> being binary, taking 0 or 1, so that <span class="math display">\[E(Y_i |X)=P(Y_i=1 | X)\]</span> Let’s see how the MLE works out here</p>
 <ol type="1">
-<li><strong>Choosing a parametric model</strong> We said we could assume <span class="math inline">\(Y|X\)</span> is Bernoulli, with probability <span class="math inline">\(\pi\)</span> given by <span class="math inline">\(\pi=f(x)\)</span>. But we need to assign a model for <span class="math inline">\(f\)</span>. Unlike linear regression, since we need the range of <span class="math inline">\(f(X)\)</span> to be between <span class="math inline">\((0,1)\)</span>, we <strong>don’t</strong> want to just set <span class="math display">\[P(Y_i=1 | X_i=x_i)= \beta_0+\beta_1x_i\]</span> But we could pick another equation. A common choice is the <em>logistic function</em> sometimes called the sigmoid function: <span class="math display">\[p(x)=\frac{1}{1+e^{-(\beta_0+\beta_1 x)}}=\frac{e^{\beta_0+\beta_1 x}}{1+e^{\beta_0+\beta_1 x}}\]</span></li>
+<li><strong>Choosing a parametric model</strong> We said we could assume <span class="math inline">\(Y|X\)</span> is Bernoulli, with probability <span class="math inline">\(\pi\)</span> given by <span class="math inline">\(\pi=f(x)\)</span>. But we need to assign a model for <span class="math inline">\(f\)</span>. Unlike linear regression, since we need the range of <span class="math inline">\(f(X)\)</span> to be between <span class="math inline">\((0,1)\)</span>, we <strong>don’t</strong> want to just set <span class="math display">\[P(Y_i=1 | X_i=x_i)= \beta_0+\beta_1x_i\]</span> But we could pick another equation. A common choice is the <em>logistic function</em>, sometimes called the sigmoid function: <span class="math display">\[p(x)=\frac{1}{1+e^{-(\beta_0+\beta_1 x)}}=\frac{e^{\beta_0+\beta_1 x}}{1+e^{\beta_0+\beta_1 x}}\]</span></li>
 </ol>
-<p>This is a mouthful, for sure, but if you look at this figure, you can see that this makes sense for making sure our probability is between 0 and 1</p>
+<p>This is a mouthful, for sure, but if you look at this figure, you can see that this makes sense for making sure our probability is between 0 and 1:</p>
 <div class="cell">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -839,8 +839,8 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>In fact, inverting <span class="math inline">\(p(x)\)</span> shows that you have, <span class="math display">\[log\left(\frac{p(x)}{1-p(x)}\right)=\beta_0+\beta_1 x\]</span> The left-hand side of this equation is called the <em>log-odds</em> of <span class="math inline">\(p(x)\)</span>.</p>
-<p>When we write it like this, we see there is a linear relationship to <span class="math inline">\(x\)</span>, it’s just a linear relationship with a <em>function</em> of <span class="math inline">\(E(Y|X)\)</span>. This is a common way to extend the simple linear regression to other distributions, and common choices exist for other distributions and this strategy is called <em>generalized linear models (GLMs)</em>.</p>
+<p>In fact, inverting <span class="math inline">\(p(x)\)</span> shows that you have <span class="math display">\[\log\left(\frac{p(x)}{1-p(x)}\right)=\beta_0+\beta_1 x\]</span> The left-hand side of this equation is called the <em>log-odds</em> of <span class="math inline">\(p(x)\)</span>.</p>
+<p>When we write it like this, we see there is a linear relationship to <span class="math inline">\(x\)</span>; it’s just a linear relationship with a <em>function</em> of <span class="math inline">\(E(Y|X)\)</span>. This is a common way to extend the simple linear regression to other distributions, and common choices exist for other distributions and this strategy is called <em>generalized linear models (GLMs)</em>.</p>
 </div>
 </div>
 <p>How in the world do we estimate the <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_1\)</span>? Well, this is where the MLE becomes awfully handy. We have a process for that. Moreover, we’ve done this work already for our simple Bernoulli example from before, so we can just plug <span class="math inline">\(p(x_i)\)</span> into it, just like we did with linear regression for the normal case.</p>
@@ -855,9 +855,9 @@ L(\theta)&amp;=\sum_{i=1}^n\log f(y_i)\\
 &amp;=\sum_{i=1}^n y_i\log \frac{1}{1+e^{-(\beta_0+\beta_1 x_i)}}+\sum_{i=1}^n(1-y_i)\log(1-\frac{1}{1+e^{-(\beta_0+\beta_1 x_i)}})\\
 &amp;=\sum_{i=1}^n y_i\log \frac{1}{1+e^{-(\beta_0+\beta_1 x_i)}}+\sum_{i=1}^n(1-y_i)\log(\frac{-e^{-(\beta_0+\beta_1 x_i)}}{1+e^{-(\beta_0+\beta_1 x_i)}})
 \end{aligned}\]</span></p></li>
-<li><p><strong>Maximize the likelihood</strong> Now, if you’re looking at that equation and thinking “Oh no, I don’t want to even think about calculating the partial derivatives of that,” you are in luck (though the chain rule can make quick work of the calculations). Because, even if we did the calculus we wouldn’t be able to solve the system of equations analytically. &nbsp; But this is the joy of modern computing. We have excellent optimization tools that allow this to be done numerically (remember Newton’s method from calculus?). We won’t be able to write an equation for the <em>estimators</em> <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>, but we will have an algorithm that will be able to calculate the <em>estimates</em> for any particular dataset <span class="math inline">\(X_1=x_1,\ldots,X_n=x_n\)</span>. Specifically, we will use a computer to the values of <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_1\)</span> for the following optimization problem: <span class="math display">\[\max_{\beta_0,\beta_1} L(\beta_0,\beta_1)= \max_{\beta_0,\beta_1}\sum_{i=1}^n y_i\log \frac{e^{\beta_0+\beta_1 x_i}}{1+e^{\beta_0+\beta_1 x_i}}+\sum_{i=1}^n(1-y_i)\log(\frac{-e^{\beta_0+\beta_1 x_i}}{1+e^{\beta_0+\beta_1 x_i}})\]</span></p></li>
+<li><p><strong>Maximize the likelihood</strong> Now, if you’re looking at that equation and thinking “Oh no, I don’t want to even think about calculating the partial derivatives of that,” you are in luck (though the chain rule can make quick work of the calculations). Because even if we did the calculus, we wouldn’t be able to solve the system of equations analytically. &nbsp; But this is the joy of modern computing. We have excellent optimization tools that allow this to be done numerically (remember Newton’s method from calculus?). We won’t be able to write an equation for the <em>estimators</em> <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span>, but we will have an algorithm that will be able to calculate the <em>estimates</em> for any particular dataset <span class="math inline">\(X_1=x_1,\ldots,X_n=x_n\)</span>. Specifically, we will use a computer to the values of <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_1\)</span> for the following optimization problem: <span class="math display">\[\max_{\beta_0,\beta_1} L(\beta_0,\beta_1)= \max_{\beta_0,\beta_1}\sum_{i=1}^n y_i\log \frac{e^{\beta_0+\beta_1 x_i}}{1+e^{\beta_0+\beta_1 x_i}}+\sum_{i=1}^n(1-y_i)\log(\frac{-e^{\beta_0+\beta_1 x_i}}{1+e^{\beta_0+\beta_1 x_i}})\]</span></p></li>
 </ol>
-<p>We can look at the estimates on our spam data, where again we plot in red the average (i.e.&nbsp;proportion) for different bins of the data. The blue line is <span class="math inline">\(p(x)\)</span> based on the estimates <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span> from solving our MLE problem using the R function <code>glm</code> which numerically solves the optimization problem above.</p>
+<p>We can look at the estimates on our spam data, where again we plot in red the average (i.e.&nbsp;proportion) for different bins of the data. The blue line is <span class="math inline">\(p(x)\)</span> based on the estimates <span class="math inline">\(\hat{\beta}_0\)</span> and <span class="math inline">\(\hat{\beta}_1\)</span> from solving our MLE problem using the R function <code>glm</code>, which numerically solves the optimization problem above.</p>
 <p>The code in R for this looks like the following:</p>
 <pre><code>spam.fit&lt;-glm(y~x,data=spam7, family="binomial")</code></pre>
 <div class="cell">

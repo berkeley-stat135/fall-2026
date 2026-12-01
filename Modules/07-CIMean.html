@@ -464,11 +464,11 @@ Note
 <p>These lecture notes weave in material from Shobhana Stoyanov’s lecture notes about the t-distribution from <a href="https://stat135.berkeley.edu/spring-2026/">Spring 2026</a>, <a href="https://stat135.berkeley.edu/spring-2026/lectures/lecture-35.html">Lecture 35</a>.</p>
 </div>
 </div>
-<p>Since we know our estimate will never exactly be the true parameter, we’d really like to be able to give a range of likely values. This is the intuitive goal of <strong>confidence intervals</strong></p>
+<p>Since we know our estimate will never exactly be the true parameter, we’d really like to be able to give a range of likely values. This is the intuitive goal of <strong>confidence intervals</strong>.</p>
 <section id="definition-of-ci" class="level2">
 <h2 class="anchored" data-anchor-id="definition-of-ci">Definition of CI</h2>
-<p>A <strong>confidence interval</strong> for some population parameter <span class="math inline">\(\theta\)</span> is a <strong>random</strong> interval, whose endpoints are constructed using the sample, such that the interval contains <span class="math inline">\(\theta\)</span> with some specified probability <span class="math inline">\(1-\alpha\)</span>. Let the interval be given by <span class="math inline">\((T_L(X),T_U(X))\)</span>, then <span class="math display">\[P(T_L(X)\leq \theta \leq T_U(X))=1-\alpha\]</span> A confidence interval is generally reported as an interval, <span class="math inline">\((T_L(X),T_U(X))\)</span>.</p>
-<p><span class="math inline">\(1-\alpha\)</span> is called the <em>confidence level</em> or <em>coverage probability</em> and usually something close to <span class="math inline">\(1\)</span> like 0.95 or 0.99. We generally call this a <strong><span class="math inline">\(100(1-\alpha)%\)</span> confidence interval</strong>, e.g.&nbsp;a 95% confidence interval.</p>
+<p>A <strong>confidence interval</strong> for some population parameter <span class="math inline">\(\theta\)</span> is a <strong>random</strong> interval, whose endpoints are constructed using the sample, such that the interval contains <span class="math inline">\(\theta\)</span> with some specified probability <span class="math inline">\(1-\alpha\)</span>. Let the interval be given by <span class="math inline">\((T_L(X),T_U(X))\)</span>; then <span class="math display">\[P(T_L(X)\leq \theta \leq T_U(X))=1-\alpha\]</span> A confidence interval is generally reported as an interval, <span class="math inline">\((T_L(X),T_U(X))\)</span>.</p>
+<p><span class="math inline">\(1-\alpha\)</span> is called the <em>confidence level</em> or <em>coverage probability</em> and usually something close to <span class="math inline">\(1\)</span> like 0.95 or 0.99. We generally call this a <strong><span class="math inline">\(100(1-\alpha)\%\)</span> confidence interval</strong>, e.g.&nbsp;a 95% confidence interval.</p>
 <div class="callout callout-style-default callout-caution callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -486,7 +486,7 @@ Caution
 <section id="understanding-a-ci" class="level3">
 <h3 class="anchored" data-anchor-id="understanding-a-ci">Understanding a CI</h3>
 <p>It is very important to note that the assumption is that the population parameter is <strong>fixed</strong>; it is the boundaries <span class="math inline">\(T_L(X)\)</span> and <span class="math inline">\(T_U(X)\)</span> that are random, i.e.&nbsp;the <em>interval</em>. And so the probability of coverage is associated with the <strong>random interval</strong>.</p>
-<p>This means that each time we take a sample of size <span class="math inline">\(n\)</span>, and then plug in our observed data, we will get a different <em>realization</em> of this random interval. We want a method for creating intervals that on average (over realizations) have a probability of <span class="math inline">\(1-\alpha\)</span> of containing the true value. For example if <span class="math inline">\(\alpha = 0.05\)</span>, we construct an interval that contains the true mean 95% of the time (on average).</p>
+<p>This means that each time we take a sample of size <span class="math inline">\(n\)</span>, and then plug in our observed data, we will get a different <em>realization</em> of this random interval. We want a method for creating intervals that on average (over realizations) have a probability of <span class="math inline">\(1-\alpha\)</span> of containing the true value. For example, if <span class="math inline">\(\alpha = 0.05\)</span>, we construct an interval that contains the true mean 95% of the time (on average).</p>
 <p>When we have a <em>particular</em> confidence interval, i.e.&nbsp;evaluated on our data, it is a <em>realization</em> of a random interval – it will either cover the truth or not. The probability coverage refers not to any particular interval, but the average (long-term) behavior of this method of constructing intervals. <img src="../StaticFigures/AgrestiFig4.3-CI.png" class="img-fluid quarto-figure quarto-figure-center" style="width:80.0%" alt="Illustration of repeated realizations of 95% Confidence Interval, Fig 4.3 of Agresti and Kateri (2021)"></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -505,7 +505,7 @@ Note
 <div class="block-title">
 <p><strong>Exercise/Question</strong></p>
 </div>
-<p>20 different polling companies have conducted independent surveys to estimate the proportion of US voters who approve of RFK Jr’s stewardship of Health and Human Services. Each company estimates this proportion using a 95% confidence interval. About how many do you think will be successful in covering the true proportion?</p>
+<p>20 different polling companies have conducted independent surveys to estimate the proportion of US voters who approve of RFK Jr.’s stewardship of Health and Human Services. Each company estimates this proportion using a 95% confidence interval. About how many do you think will be successful in covering the true proportion?</p>
 </div>
 <details>
 <summary>
@@ -519,7 +519,7 @@ If we let <span class="math inline">\(Y\)</span> be the number of confidence int
 <p>To construct <span class="math inline">\(T_L(X)\)</span> and <span class="math inline">\(T_U(X)\)</span>, it’s clear we’re going to be inverting our probability calculations, i.e.&nbsp;finding values that give us specific probabilities.</p>
 <p>Figuring out what number will give you a certain probability of being less than (or greater than) a particular value is a question of finding a <strong>quantile</strong> of the distribution. Specifically, a quantile tells you at what point you will have a particular probability of being less than that value.</p>
 <div id="def-quantile" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1 (Quantile)</strong></span> For <span class="math inline">\(0 \le \alpha \le 1\)</span>, <span class="math inline">\(q\)</span> is the <span class="math inline">\(\alpha\)</span> quantile of a distribution, if <span class="math display">\[P(X\leq q)=\alpha.\]</span></p>
+<p><span class="theorem-title"><strong>Definition 1 (Quantile)</strong></span> For <span class="math inline">\(0 \le \alpha \le 1\)</span>, <span class="math inline">\(q\)</span> is the <span class="math inline">\(\alpha\)</span> quantile of a distribution if <span class="math display">\[P(X\leq q)=\alpha.\]</span></p>
 </div>
 <p>We will often write <span class="math inline">\(q_{\alpha}\)</span> or <span class="math inline">\(q(\alpha)\)</span> for the <span class="math inline">\(\alpha\)</span> quantile of a distribution. <span class="math inline">\(q_{\alpha}\)</span> is simply the value on the <span class="math inline">\(x\)</span>-axis such that the area under the density curve to the <strong>left</strong> of <span class="math inline">\(q(\alpha)\)</span> is <span class="math inline">\(\alpha\)</span>.</p>
 <div class="cell" data-layout-align="center">
@@ -553,7 +553,7 @@ If we let <span class="math inline">\(Y\)</span> be the number of confidence int
 </section>
 <section id="simplest-case-know-everything" class="level2">
 <h2 class="anchored" data-anchor-id="simplest-case-know-everything">Simplest case – know everything!</h2>
-<p>Let’s try to derive the confidence interval for the population mean <span class="math inline">\(\mu\)</span>. Let’s make our life as simple as possible, and assume we have beautifully normally distributed data, each i.i.d. <span class="math inline">\(N(\mu,\sigma^2)\)</span>. Let’s even assume we know <span class="math inline">\(\sigma^2\)</span> (!). Let’s try to get a 0.95 confidence interval</p>
+<p>Let’s try to derive the confidence interval for the population mean <span class="math inline">\(\mu\)</span>. Let’s make our life as simple as possible, and assume we have beautifully normally distributed data, each i.i.d. <span class="math inline">\(N(\mu,\sigma^2)\)</span>. Let’s even assume we know <span class="math inline">\(\sigma^2\)</span> (!). Let’s try to get a 0.95 confidence interval.</p>
 <p>Then we know that <span class="math inline">\(\bar{X}\sim N(\mu,\frac{\sigma^2}{n})\)</span>, or equivalently, <span class="math display">\[Z=\frac{\bar{X}-\mu}{\sqrt{\sigma^2/n}} \sim N(0,1)\]</span> so we have <span class="math display">\[P(-1.96\leq \frac{\bar{X}-\mu}{\sqrt{\sigma^2/n}} \leq 1.96)=0.95\]</span></p>
 <p>For a 0.95 confidence interval for <span class="math inline">\(\mu\)</span> we need <span class="math display">\[P(T_L(X) \leq  \mu \leq T_U(X))=0.95
 \]</span> We can just rearrange the above equation, <span class="math display">\[
@@ -598,7 +598,7 @@ Note
 <p><strong>But is this a valid confidence interval?</strong> To be a valid confidence interval requires that <span class="math display">\[
 \begin{aligned}
 0.95&amp;=P(\bar{X}- 1.96\sqrt{\frac{S^2}{n}}\leq \mu \leq \bar{X}+ 1.96\sqrt{\frac{S^2}{n}})\\
-&amp;=P(1.96\leq \frac{\bar{X}-\mu}{S/\sqrt{n}} \leq 1.96)
+&amp;=P(-1.96\leq \frac{\bar{X}-\mu}{S/\sqrt{n}} \leq 1.96)
 \end{aligned}
 \]</span> What do I know about the distribution of <span class="math display">\[T=\frac{\bar{X}-\mu}{S/\sqrt{n}}\hspace{3ex}?\]</span> This is quite a different random variable than before. Now we have randomness in both the numerator (<span class="math inline">\(\bar{X}\)</span>) <em>and</em> the denominator (<span class="math inline">\(S\)</span>), so <span class="math inline">\(T\)</span> is a function of <em>two</em> random variables. Having <span class="math inline">\(S\)</span> in the denominator results in more variability of <span class="math inline">\(T\)</span>. If <span class="math inline">\(n\)</span> is large, then <span class="math inline">\(S^2\)</span> as an estimate of <span class="math inline">\(\sigma^2\)</span> will be very close to <span class="math inline">\(\sigma^2\)</span>, so it might not be a big difference to our previous <span class="math inline">\(Z\)</span> random variable. But if <span class="math inline">\(n\)</span> is small, then <span class="math inline">\(S^2\)</span> as an estimate of <span class="math inline">\(\sigma^2\)</span> can be noisy, adding more variability to <span class="math inline">\(T\)</span> than we would expect for a <span class="math inline">\(N(0,1)\)</span>.</p>
 <p>Thus, there are two answers to the question: what is the distribution of <span class="math inline">\(T\)</span>?</p>
@@ -617,14 +617,14 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Notice that the whole line of reasoning to get these CI for small sample sizes <strong>only holds if <span class="math inline">\(X_i\sim N(\mu,\sigma^2)\)</span></strong>. If that assumption is not true, then we do not have a solution.</p>
+<p>Notice that the whole line of reasoning to get these CIs for small sample sizes <strong>only holds if <span class="math inline">\(X_i\sim N(\mu,\sigma^2)\)</span></strong>. If that assumption is not true, then we do not have a solution.</p>
 <p>So if we have small sized data sets, we are going to rely really heavily on our assumption of normality. And because we have small amounts of data, it is going to be much harder to check our assumptions!</p>
 <p>Furthermore, for clearly non-normal data, like binary data or count data, we certainly can’t use the <span class="math inline">\(t\)</span>-distribution. So we will frequently rely on the CLT theorem and use our asymptotic CI for these situations.</p>
 </div>
 </div>
 <section id="confidence-intervals-using-the-t-distribution" class="level3">
 <h3 class="anchored" data-anchor-id="confidence-intervals-using-the-t-distribution">Confidence intervals using the <span class="math inline">\(t\)</span>-distribution</h3>
-<p>If we cannot use the central limit theorem (because the sample size is too small) AND if we are willing to <em>assume</em> that our <span class="math inline">\(X_i \overset{\text{IID}}{\sim} N(\mu, \sigma^2)\)</span>, we can use what is called the <strong><span class="math inline">\(t\)</span>-distribution</strong> to construct confidence intervals. This is because if <span class="math inline">\(X_i \overset{i.i.d}{\sim}N(\mu,\sigma^2)\)</span>, <span class="math display">\[T = \frac{\bar{X} - \mu}{S/\sqrt{n}} \sim t_{n-1}\]</span> where <span class="math inline">\(t_{n-1}\)</span> is a <span class="math inline">\(t\)</span>-distribution with <span class="math inline">\(n-1\)</span> degrees of freedom.</p>
+<p>If we cannot use the central limit theorem (because the sample size is too small) AND if we are willing to <em>assume</em> that our <span class="math inline">\(X_i \overset{\text{IID}}{\sim} N(\mu, \sigma^2)\)</span>, we can use what is called the <strong><span class="math inline">\(t\)</span>-distribution</strong> to construct confidence intervals. This is because if <span class="math inline">\(X_i \overset{i.i.d.}{\sim}N(\mu,\sigma^2)\)</span>, <span class="math display">\[T = \frac{\bar{X} - \mu}{S/\sqrt{n}} \sim t_{n-1}\]</span> where <span class="math inline">\(t_{n-1}\)</span> is a <span class="math inline">\(t\)</span>-distribution with <span class="math inline">\(n-1\)</span> degrees of freedom.</p>
 <p>We will more formally describe the t-distribution below, but the salient feature is that it has a single parameter, called the <em>degrees of freedom</em>. Let’s visualize the density of the t-distribution for different choices of the degrees of freedom.</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -833,7 +833,7 @@ sample estimates:
 <section id="distribution-of-t-key-theorems" class="level3">
 <h3 class="anchored" data-anchor-id="distribution-of-t-key-theorems">Distribution of <span class="math inline">\(T\)</span>: Key Theorems</h3>
 <p>Our random variable <span class="math inline">\(T\)</span> is <span class="math display">\[T = \frac{\bar{X} - \mu}{S/\sqrt{n}}, \qquad \text{where } S^2 = \frac{1}{n-1}\sum_{i=1}^{n}(X_i - \bar{X})^2\]</span> <span class="math inline">\(S^2\)</span> and <span class="math inline">\(\bar{X}\)</span> are both random variables, so I need to consider the <em>joint</em> distribution of <span class="math inline">\(\bar{X}\)</span> and <span class="math inline">\(S^2\)</span>.</p>
-<p>We have said that the <span class="math inline">\(t\)</span> distribution is defined as the ratio of two <em>independent</em> random variables, <span class="math inline">\(U\sim \chi_n\)</span> and <span class="math inline">\(Z\sim N(0,1)\)</span>.</p>
+<p>We have said that the <span class="math inline">\(t\)</span> distribution is defined as the ratio of two <em>independent</em> random variables, <span class="math inline">\(U\sim \chi^2_n\)</span> and <span class="math inline">\(Z\sim N(0,1)\)</span>.</p>
 <p>We can rewrite our random variable <span class="math inline">\(T\)</span> as <span class="math display">\[
 T=\dfrac{\bar{X}-\mu}{S/\sqrt{n}} = \dfrac{\left(\dfrac{\bar{X}-\mu}{\sigma}\right)}{\dfrac{S}{\sqrt{n}\sigma}}
   = \dfrac{\left(\dfrac{\bar{X}-\mu}{\sigma/\sqrt{n}}\right)}{\sqrt{S^2/\sigma^2}}
@@ -934,7 +934,7 @@ P\big(\lvert \hat{\pi}-\pi\rvert \ge \delta\big) &amp;= 0.025 \\
 <section id="role-of-pivotal-statistic-in-constructing-ci" class="level2">
 <h2 class="anchored" data-anchor-id="role-of-pivotal-statistic-in-constructing-ci">Role of Pivotal Statistic in constructing CI</h2>
 <p>How do we construct confidence intervals more generally, i.e.&nbsp;other than for the mean or something normally approximated?</p>
-<p>The short answer is: it’s tricky. When we look back at what we did, we had some random variable that depended on our unknown parameter <span class="math inline">\(\mu\)</span>, e.g.&nbsp;<span class="math display">\[T(\mu)=\frac{\bar{X}-\mu}{S/\sqrt{n}}\]</span> And the distribution of <span class="math inline">\(T(\mu)\)</span> was the same <em>regardless of <span class="math inline">\(\mu\)</span></em>. This allowed us to write (for large <span class="math inline">\(n\)</span>) <span class="math display">\[1-\alpha=P(-z_{\alpha/2}\leq T(\mu)\leq z_{\alpha})=P(T^{-1}(-z_{\alpha/2})\geq \mu \geq T^{-1}(z_{\alpha/2}))\]</span> (because <span class="math inline">\(T(\mu)\)</span> is monotone decreasing in <span class="math inline">\(\mu\)</span>, we had to change the direction of the inequalities). This gave us our lower and upper bounds of our CI. (We did the same thing for the <span class="math inline">\(t\)</span> distribution, so we could replace the above with our exact <span class="math inline">\(t\)</span> confidence intervals if we assume normality).</p>
+<p>The short answer is: it’s tricky. When we look back at what we did, we had some random variable that depended on our unknown parameter <span class="math inline">\(\mu\)</span>, e.g.&nbsp;<span class="math display">\[T(\mu)=\frac{\bar{X}-\mu}{S/\sqrt{n}}\]</span> And the distribution of <span class="math inline">\(T(\mu)\)</span> was the same <em>regardless of <span class="math inline">\(\mu\)</span></em>. This allowed us to write (for large <span class="math inline">\(n\)</span>) <span class="math display">\[1-\alpha=P(-z_{\alpha/2}\leq T(\mu)\leq z_{\alpha/2})=P(T^{-1}(-z_{\alpha/2})\geq \mu \geq T^{-1}(z_{\alpha/2}))\]</span> (because <span class="math inline">\(T(\mu)\)</span> is monotone decreasing in <span class="math inline">\(\mu\)</span>, we had to change the direction of the inequalities). This gave us our lower and upper bounds of our CI. (We did the same thing for the <span class="math inline">\(t\)</span> distribution, so we could replace the above with our exact <span class="math inline">\(t\)</span> confidence intervals if we assume normality).</p>
 <p>We can describe this property more generally,</p>
 <div id="def-pivotal" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 3 (Pivotal Quantity)</strong></span> A function <span class="math inline">\(f(X,\theta)\)</span> that has a distribution that does not depend on the parameter <span class="math inline">\(\theta\)</span> is called a <strong>pivotal quantity</strong>.</p>
@@ -953,7 +953,7 @@ P\big(\lvert \hat{\pi}-\pi\rvert \ge \delta\big) &amp;= 0.025 \\
 <p>Then we can construct what are known as <strong>Wald Confidence Intervals,</strong> <span class="math display">\[\hat\theta \pm z_{\alpha/2} \hat{SE}_{\hat\theta}\]</span> Wald intervals (or asymptotically normal confidence intervals) are a primary source for getting confidence intervals for all kinds of estimators.</p>
 <p>Notice that this formulation goes far beyond the mean, and works for any asymptotically normally distributed estimator <span class="math inline">\(\hat\theta\)</span> for which we have an estimate of its standard error.</p>
 <p>The main question becomes not to find a pivotal quantity, but to determine whether an estimator is asymptotically normal, and if so how to estimate the asymptotic standard error? We will turn to asymptotic distributions shortly, and see that many of the estimators we have been discussing (MLE and M-estimators) have asymptotically normal distributions <em>and</em> we have a method of estimating their standard errors that relies just on manipulating the function we are optimizing (and doesn’t require having a closed-form solution for the estimator).</p>
-<p>This makes Wald Confidence intervals (as opposed to developing a new pivotal quantity), a central method for constructing confidence intervals.</p>
+<p>This makes Wald confidence intervals (as opposed to developing a new pivotal quantity) a central method for constructing confidence intervals.</p>
 <p>The other main way to construct confidence intervals is to use the bootstrap, a computational method, which we will also discuss after we discuss asymptotics.</p>
 
 

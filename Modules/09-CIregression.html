@@ -412,10 +412,10 @@ window.Quarto = {
 <p>The last “standard” example that we will tackle using the exact sampling distribution, before we move purely into asymptotic results, is our regression setting.</p>
 <section id="confidence-intervals-for-hatbeta_1" class="level2">
 <h2 class="anchored" data-anchor-id="confidence-intervals-for-hatbeta_1">Confidence Intervals for <span class="math inline">\(\hat\beta_1\)</span></h2>
-<p>Recall what we have derived about the exact sampling distribution of <span class="math inline">\(\hat{\beta}_1\)</span></p>
+<p>Recall what we have derived about the exact sampling distribution of <span class="math inline">\(\hat{\beta}_1\)</span>:</p>
 <ol type="1">
 <li><p>We have numerous ways we can express the estimator <span class="math inline">\(\hat{\beta}_1\)</span>, <span class="math display">\[
-\hat\beta_1=\frac{\sum_{i=1}^n Y_iX_i-n\bar{Y}\bar{X}}{\sum_{i=1}^n X_i^2-n\bar{X}^2}=\frac{\sum_{i=1}^n(X_i-\bar{X})(Y_i-\bar{Y})}{\sum_{i=1}^n(X_i-\bar{X})^2}=\frac{\sum_{i=1}^n(X_i-\bar{X})Y_i}{\sum_{i=1}(X_i-\bar{X})^2}
+\hat\beta_1=\frac{\sum_{i=1}^n Y_iX_i-n\bar{Y}\bar{X}}{\sum_{i=1}^n X_i^2-n\bar{X}^2}=\frac{\sum_{i=1}^n(X_i-\bar{X})(Y_i-\bar{Y})}{\sum_{i=1}^n(X_i-\bar{X})^2}=\frac{\sum_{i=1}^n(X_i-\bar{X})Y_i}{\sum_{i=1}^n(X_i-\bar{X})^2}
 \]</span></p></li>
 <li><p>Our standard estimate of the variance <span class="math inline">\(\sigma^2\)</span> of our <span class="math inline">\(Y_i\)</span> is <span class="math display">\[\hat\sigma^2=\frac{1}{n-2}\sum_{i=1}^n(Y_i-(\hat\beta_0+\hat \beta_1 X_i))^2\]</span></p></li>
 <li><p>Using the assumption of our linear model, <span class="math inline">\(\hat{\beta}_1\)</span> is unbiased, <span class="math display">\[
