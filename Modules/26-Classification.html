@@ -832,8 +832,6 @@ Note
 </div>
 <div class="callout-body-container callout-body">
 <p>Consider if I plotted the TPR and FPR from the different choices of <span class="math inline">\(k\)</span> in my kNN plot (shown below). This is <em>not</em> a traditional ROC curve, because we are not changing a cutoff on our probabilities, but actually going to a <em>different classifier for each <span class="math inline">\(k\)</span></em>. While this particular example demonstrates a similar trend as a ROC curve (though we can see not entirely, since we see FPR goes down in one case when we increase <span class="math inline">\(k\)</span>), there is no reason this will be generally true for a classifier as we change a parameter. In fact, we could have easily gotten a “U” shaped curve, where the error rate started climbing after dip. It would depend on the data and the classifier.</p>
-</div>
-</div>
 <div class="cell">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
@@ -841,6 +839,8 @@ Note
 <p><img src="26-Classification_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="576"></p>
 <figcaption>Plot of TPR against FPR for kNN – NOT a ROC curve.</figcaption>
 </figure>
+</div>
+</div>
 </div>
 </div>
 </div>
