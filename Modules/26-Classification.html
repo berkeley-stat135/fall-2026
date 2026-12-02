@@ -454,7 +454,7 @@ Note
 <h2 class="anchored" data-anchor-id="k-nearest-neighbors">K-Nearest Neighbors</h2>
 <p>We are first going to consider an example of the first strategy: directly estimating a <span class="math inline">\(\hat{f}(x)\)</span> that gives the category of an observation based on its value <span class="math inline">\(X\)</span> of predictors.</p>
 <p><span class="math inline">\(K\)</span> nearest Neighbors (kNN) is a very simple strategy where we decide how to predict the category of an observation with values <span class="math inline">\(X\)</span> by looking at the predictions in our training that have similar <span class="math inline">\(X\)</span> values.</p>
-<p>Consider the simulated data in <a href="#fig-dataonly" class="quarto-xref">Figure&nbsp;1</a>, where we have training data with either a single predictor variable (left) or two predictor variables (right); the observations are colored either red or blue based on their outcome. We would like to predict the outcome of a new observation, shown as the black star, based on its <span class="math inline">\(X\)</span>.</p>
+<p>Consider the simulated data in <a href="#fig-dataonly" class="quarto-xref">Figure&nbsp;1</a>, where we have training data with either a single predictor variable (left) or two predictor variables (right); the observations are colored either blue or orange based on their outcome. We would like to predict the outcome of a new observation, shown as the black star, based on its <span class="math inline">\(X\)</span>.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-dataonly" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -463,7 +463,7 @@ Note
 <img src="26-Classification_files/figure-html/fig-dataonly-1.png" class="img-fluid figure-img" width="576">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dataonly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Simulated data with two variables X1, X2, colored by their observed group (group 0 in blue, group 1 in red). The black star is a new observation whose group we want to predict.
+Figure&nbsp;1: Simulated data with two variables X1, X2, colored by their observed group (group 0 in blue, group 1 in orange). The black star is a new observation whose group we want to predict.
 </figcaption>
 </figure>
 </div>
@@ -522,7 +522,7 @@ Figure&nbsp;3: Compare using k=5 and k = 20 nearest neighbors.
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="26-Classification_files/figure-html/spamKNNbyK-1.png" class="img-fluid figure-img" width="576"></p>
-<figcaption>Average 0-1 loss for kNN on the spam data for different numbers of neighbors k (log scale): the error on the training data (black), the 10-fold cross-validation error on the training data (green), and the error on the test data (red). The grey dashed line is the error from predicting every email to be not spam.</figcaption>
+<figcaption>Average 0-1 loss for kNN on the spam data for different numbers of neighbors k (log scale): the error on the training data (black), the 10-fold cross-validation error on the training data (blue), and the error on the test data (orange). The grey dashed line is the error from predicting every email to be not spam.</figcaption>
 </figure>
 </div>
 </div>
@@ -634,7 +634,7 @@ Truth   0   1
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="26-Classification_files/figure-html/spamKNNRatesByK-1.png" class="img-fluid figure-img" width="1152"></p>
-<figcaption>Estimated TPR (left) and Sensitivity=1 - FPR (right) of kNN on the spam test data for different numbers of neighbors k (log scale).</figcaption>
+<figcaption>Estimated TPR (left) and Specificity = 1 - FPR (right) of kNN on the spam test data for different numbers of neighbors k (log scale).</figcaption>
 </figure>
 </div>
 </div>
@@ -809,7 +809,7 @@ L(\theta)
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="26-Classification_files/figure-html/spamROC-1.png" class="img-fluid figure-img" width="576"></p>
-<figcaption>ROC curves on the test data for logistic regression using all six variables (blue) and only the longest string of capital letters (red). Points mark the TPR and FPR for several choices of the cutoff c in each model.</figcaption>
+<figcaption>ROC curves on the test data for logistic regression using all six variables (blue) and only the longest string of capital letters (orange). Points mark the TPR and FPR for several choices of the cutoff c in each model.</figcaption>
 </figure>
 </div>
 </div>
@@ -888,6 +888,7 @@ Note
 </div>
 </div>
 </div>
+</div>
 <div class="PARAGRAPH">
 <p>Reported significance level versus actual FPR</p>
 </div>
@@ -959,13 +960,12 @@ Note
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="26-Classification_files/figure-html/testROCasymptotic-1.png" class="img-fluid figure-img" width="1152"></p>
-<figcaption>The theoretical ROC curve for the tests of <span class="math inline">\(H_0:\pi_A=\pi_B\)</span> predicted by the asymptotic normal approximation (purple), for the same alternative (<span class="math inline">\(\pi_A=0.2\)</span>, <span class="math inline">\(\pi_B=0.5\)</span>) and 20 observations in each group, with its value at <span class="math inline">\(\alpha=0.05\)</span> marked by the star. For comparison, the other points show the simulated FPR and power of each of the four tests when rejecting for p-value &lt; 0.05 (from the previous figure). The right plot zooms in on small FPR.</figcaption>
+<figcaption>The theoretical ROC curve for the tests of <span class="math inline">\(H_0:\pi_A=\pi_B\)</span> predicted by the asymptotic normal approximation (thick grey line), for the same alternative (<span class="math inline">\(\pi_A=0.2\)</span>, <span class="math inline">\(\pi_B=0.5\)</span>) and 20 observations in each group, with its value at <span class="math inline">\(\alpha=0.05\)</span> marked by the star. For comparison, the other points show the simulated FPR and power of each of the four tests when rejecting for p-value &lt; 0.05 (from the previous figure). The right plot zooms in on small FPR.</figcaption>
 </figure>
 </div>
 </div>
 </div>
 <p>At <span class="math inline">\(\alpha=0.05\)</span>, the asymptotic approximation results in an FPR is exactly 0.05 (the star sits on the dotted line), while in the simulation the actual FPRs of the tests are spread around 0.05. The simulated points are not far from the asymptotic curve, but they don’t lie on it either: the likelihood ratio, score and difference-in-proportions Wald tests have somewhat less power than the asymptotic curve predicts for their actual FPR, while the log-odds Wald test has more. So with only 20 observations per group, the asymptotic approximation is a rough guide to how these tests actually behave – neither uniformly too optimistic nor too pessimistic – and it can’t tell us which of the tests is better, since they are asymptotically the same.</p>
-</div>
 </section>
 </section>
 <section id="area-under-the-roc-curve-auc" class="level2">
@@ -1137,7 +1137,7 @@ P(S_1&gt;S_0)&amp;=\int_{-\infty}^{\infty} P(S_1&gt;c\,|\,S_0=c)\,f_0(c)\,dc\\
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="26-Classification_files/figure-html/spamPRcurves-1.png" class="img-fluid figure-img" width="1152"></p>
-<figcaption>ROC curves (left) and precision-recall curves (right) for the logistic regressions using all six variables (blue) and only the longest string of capital letters (red), on the full spam test data (solid lines) and on the subsample of the test data where only 5% of emails are spam (dashed lines). The grey lines in the right plot show the precision of random guessing, which is the proportion of spam in each test set (solid: full test data; dashed: 5% spam). Points mark the cutoff c = 0.5.</figcaption>
+<figcaption>ROC curves (left) and precision-recall curves (right) for the logistic regressions using all six variables (blue) and only the longest string of capital letters (orange), on the full spam test data (solid lines) and on the subsample of the test data where only 5% of emails are spam (dashed lines). The grey lines in the right plot show the precision of random guessing, which is the proportion of spam in each test set (solid: full test data; dashed: 5% spam). Points mark the cutoff c = 0.5.</figcaption>
 </figure>
 </div>
 </div>
